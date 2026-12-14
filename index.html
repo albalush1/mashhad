@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مَشهد — اكتب الفكرة، نصوّرها لك</title>
+<meta name="description" content="اكتب سكربتك بالعربي أو الإنجليزي، ونحوّله إلى فيديو سينمائي بدقة 1080p أصلية.">
+<style>
+/* arabic */
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(media/font_d73b83a0.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(media/font_fbf9fc84.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(media/font_bfb4aa6e.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(media/font_c48fa459.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* arabic */
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(media/font_d73b83a0.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(media/font_fbf9fc84.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(media/font_bfb4aa6e.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Alexandria';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(media/font_c48fa459.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* arabic */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(media/font_00b30da7.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(media/font_20f3cd78.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(media/font_cd801fd7.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(media/font_b9f68601.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* arabic */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(media/font_dda02519.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(media/font_77f4bc82.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(media/font_586b7be8.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(media/font_5344fa57.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+:root{--bg:#05060a;--ink:#f5f7fb;--mut:#98a3b8;--line:rgba(255,255,255,.08);--a:#5eead4;--b:#7dd3fc;--c:#c4b5fd;--d:#f0abfc;--fd:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--fb:"IBM Plex Sans Arabic",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+h1,h2,h3,.disp{font-family:var(--fd);letter-spacing:-.01em}
+.grad{background:linear-gradient(100deg,var(--a) 0%,var(--b) 35%,var(--c) 70%,var(--d) 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite}
+@keyframes sh{to{background-position:200% center}}
+/* nav */
+nav{position:fixed;top:14px;inset-inline:14px;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(10,12,18,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:800;font-size:21px}
+.mark{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 200deg,var(--a),var(--b),var(--c),var(--d),var(--a));display:grid;place-items:center;box-shadow:0 0 24px #5eead455}
+.mark:after{content:"";width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #05060a;margin-left:3px}
+.nl{display:flex;gap:6px;align-items:center}
+.nl a.t{padding:8px 12px;border-radius:10px;color:#cbd5e1;font-size:14px}
+.nl a.t:hover{background:#ffffff0d}
+.lang{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;font-size:13px}
+.lang button{background:none;border:0;color:var(--mut);padding:8px 11px;cursor:pointer;font:inherit;min-height:40px}
+.lang button.on{background:#ffffff14;color:var(--ink);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:15px 26px;font-weight:600;font-size:16px;cursor:pointer;font-family:var(--fd);transition:transform .25s,box-shadow .25s}
+.btn.pri{color:#04121a;background:linear-gradient(100deg,var(--a),var(--b));box-shadow:0 0 0 1px #ffffff30 inset,0 14px 50px -12px #5eead4aa}
+.btn.pri:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #ffffff50 inset,0 20px 60px -10px #5eead4cc}
+.btn.sm{padding:10px 16px;font-size:14px;border-radius:11px;min-height:42px}
+.btn.gh{color:var(--ink);background:#ffffff0c;border:1px solid var(--line);backdrop-filter:blur(8px)}
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;animation:kb 30s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.18)}}
+.hero .shade{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 70% 60% at 50% 45%,#05060a33,#05060acc 75%,#05060a),linear-gradient(0deg,var(--bg),transparent 35%)}
+.bars:before,.bars:after{content:"";position:absolute;inset-inline:0;height:6vh;background:#000;z-index:-1}
+.bars:before{top:0}.bars:after{bottom:0}
+.hin{padding:0 20px;max-width:980px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:#d7fdf4;border:1px solid #5eead440;background:#5eead414;border-radius:999px;padding:7px 15px 7px 12px;margin-bottom:26px;backdrop-filter:blur(8px)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 0 0 #5eead4;animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 9px #5eead400}100%{box-shadow:0 0 0 0 #5eead400}}
+h1{font-size:clamp(42px,8.2vw,104px);line-height:1.08;font-weight:800}
+.hero p.lead{font-size:clamp(16px,2vw,20px);color:#d3dbe8;max-width:640px;margin:22px auto 34px}
+.hb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* typing console */
+.console{margin:44px auto 0;max-width:620px;text-align:start;border:1px solid var(--line);background:rgba(8,10,16,.6);backdrop-filter:blur(16px);border-radius:18px;padding:14px 16px;box-shadow:0 30px 80px -30px #000}
+.cbar{display:flex;gap:6px;margin-bottom:10px}
+.cbar i{width:9px;height:9px;border-radius:50%;background:#ffffff22}
+.ctext{font-size:15px;min-height:26px;color:#e2e8f0}
+.ctext:after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--a);vertical-align:-3px;margin-inline-start:3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.cout{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;min-height:30px}
+.sc{font-size:12px;border-radius:8px;padding:4px 10px;background:#5eead41a;color:#a7f3d0;border:1px solid #5eead433;opacity:0;transform:translateY(6px);transition:.4s}
+.sc.on{opacity:1;transform:none}
+.scroll{position:absolute;bottom:8vh;inset-inline:0;margin:auto;width:24px;height:38px;border:1.5px solid #ffffff55;border-radius:14px}
+.scroll:after{content:"";position:absolute;top:7px;left:50%;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:sd 1.8s infinite}
+@keyframes sd{to{transform:translateY(12px);opacity:0}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-top:0}
+.st{padding:30px 16px;text-align:center;border-inline-start:1px solid var(--line)}
+.st:first-child{border:0}
+.st b{display:block;font-family:var(--fd);font-size:clamp(26px,3.6vw,40px);font-weight:800}
+.st span{color:var(--mut);font-size:13px}
+section{padding:110px 0}
+.eyb{display:inline-block;font-size:13px;font-weight:600;color:var(--a);letter-spacing:.04em;margin-bottom:10px}
+h2{font-size:clamp(30px,5vw,58px);line-height:1.15;font-weight:800;max-width:860px}
+.sub{color:var(--mut);font-size:17px;max-width:620px;margin-top:14px}
+.center{text-align:center}.center h2,.center .sub{margin-inline:auto}
+/* live demo */
+.demo{display:grid;grid-template-columns:1fr 1.35fr;gap:26px;margin-top:50px;align-items:center}
+.lines{display:flex;flex-direction:column;gap:10px}
+.ln{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;transition:.4s;background:#ffffff05;overflow:hidden}
+.ln small{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
+.ln.on{border-color:#5eead466;background:linear-gradient(100deg,#5eead414,#c4b5fd0d)}
+.ln .pg{position:absolute;bottom:0;inset-inline-start:0;height:2px;width:0;background:linear-gradient(90deg,var(--a),var(--c))}
+.ln.on .pg{animation:pg 5s linear forwards}
+@keyframes pg{to{width:100%}}
+.screen{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 120px -40px #5eead455,0 0 0 8px #ffffff06}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+.screen video.on{opacity:1}
+.rec{position:absolute;top:14px;inset-inline-start:14px;font-size:12px;background:#000a;border:1px solid var(--line);border-radius:8px;padding:3px 10px;display:flex;gap:6px;align-items:center;z-index:2}
+.rec i{width:7px;height:7px;border-radius:50%;background:#f43f5e;animation:pl 2s infinite}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:14px;margin-top:50px}
+.tile{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0b0e15}
+.tile video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(1.05)}
+.tile:hover video{transform:scale(1.06);filter:saturate(1.25)}
+.tile .cp{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(0deg,#000d,transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font-size:14px;transform:translateY(8px);opacity:.92;transition:.4s}
+.tile:hover .cp{transform:none;opacity:1}
+.chip{font-size:11px;border:1px solid #ffffff30;border-radius:999px;padding:2px 9px;background:#0007;white-space:nowrap}
+.t1{grid-column:span 2;grid-row:span 2}.t2{grid-column:span 2}.t5{grid-column:span 2}
+/* marquee */
+.mq{overflow:hidden;margin-top:50px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;gap:14px;width:max-content;animation:mq 50s linear infinite}
+.mq:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 7px))}}
+.phone{width:200px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:6px solid #15181f;box-shadow:0 20px 50px -20px #000,0 0 0 1px #ffffff14;position:relative;flex:none}
+.phone video{width:100%;height:100%;object-fit:cover}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+.card{position:relative;border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(160deg,#ffffff0b,#ffffff02);overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),#5eead418,transparent 40%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover:before{opacity:1}
+.n{font-family:var(--fd);font-size:56px;font-weight:800;line-height:1;background:linear-gradient(180deg,#ffffff40,#ffffff05);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
+.card h3{font-size:20px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:15px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px}
+.ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#5eead422,#c4b5fd22);border:1px solid var(--line);font-size:20px;margin-bottom:14px}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:54px;align-items:stretch}
+.plan{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:26px;padding:30px;background:#0a0c12}
+.plan.best{position:relative;border:1px solid transparent;background:linear-gradient(#0b0e15,#0b0e15) padding-box,linear-gradient(140deg,var(--a),var(--c),var(--d)) border-box;box-shadow:0 30px 90px -30px #5eead466;transform:translateY(-10px)}
+.badge{position:absolute;top:-13px;inset-inline-start:24px;font-family:var(--fd);font-size:12px;font-weight:800;color:#04121a;background:linear-gradient(100deg,var(--a),var(--b));border-radius:999px;padding:4px 13px}
+.plan h3{font-size:18px;color:#cbd5e1;font-weight:500}
+.pr{font-family:var(--fd);font-size:50px;font-weight:800;margin:10px 0 0;line-height:1.1}
+.pr small{font-size:15px;color:var(--mut);font-weight:500}
+.plan ul{list-style:none;margin:20px 0 26px;flex:1}
+.plan li{padding:7px 0;color:#d5dce8;font-size:15px;display:flex;gap:10px;align-items:baseline}
+.plan li:before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:#5eead422 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%235eead4' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/12px no-repeat;transform:translateY(3px)}
+.plan .btn{justify-content:center;width:100%}
+.pack{margin:20px auto 0;max-width:620px;text-align:center;border:1px dashed #ffffff22;border-radius:16px;padding:14px;color:#cbd5e1;font-size:15px}
+/* faq */
+.faq{max-width:820px;margin:50px auto 0}
+details{border-bottom:1px solid var(--line);padding:20px 4px}
+summary{cursor:pointer;font-family:var(--fd);font-size:18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--a);font-size:24px;line-height:1;transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--mut);margin-top:10px}
+/* final */
+.final{position:relative;border-radius:34px;overflow:hidden;padding:110px 24px;text-align:center;border:1px solid var(--line)}
+.final video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.final:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#05060a66,#05060ae6 80%)}
+.final h2{margin:0 auto 14px;font-size:clamp(34px,6vw,72px)}
+footer{padding:50px 0 70px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.beta{position:fixed;bottom:14px;inset-inline-start:14px;z-index:40;font-size:12px;color:#fde68a;background:#1c1606e6;border:1px solid #facc1540;border-radius:10px;padding:6px 12px;backdrop-filter:blur(8px)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.demo{grid-template-columns:1fr}.screen{order:-1}.bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.t1{grid-column:span 2;grid-row:span 2}.t2,.t5{grid-column:span 2}.steps,.plans{grid-template-columns:1fr}.why{grid-template-columns:repeat(2,1fr)}.plan.best{transform:none}.stats{grid-template-columns:repeat(2,1fr)}.st:nth-child(3){border:0}.st:nth-child(n+3){border-top:1px solid var(--line)}.nl a.t{display:none}}
+@media(max-width:600px){section{padding:76px 0}.phone{width:150px;border-radius:20px;border-width:4px}.console{margin-top:30px}.scroll{display:none}.why{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* full-res samples + honesty note (added in deploy build) */
+.pnote{margin-top:26px;color:var(--mut);font-size:13px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;background:#ffffff06}
+.frgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:34px}
+.fr{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0b0e15}
+.fr video{width:100%;aspect-ratio:16/9;display:block;background:#000}
+.fr .frcap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;font-size:14px}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#"><span class="mark"></span><span data-en="Mashhad">مَشهد</span></a>
+  <div class="nl">
+    <a class="t" href="#demo" data-en="How it works">كيف يعمل</a>
+    <a class="t" href="#gallery" data-en="Showcase">المعرض</a>
+    <a class="t" href="#plans" data-en="Pricing">الأسعار</a>
+    <div class="lang"><button class="on" data-l="ar">عربي</button><button data-l="en">EN</button></div>
+    <a class="btn pri sm" href="studio.html" data-en="Start free">ابدأ مجانًا</a>
+  </div>
+</nav>
+
+<header class="hero bars">
+  <video autoplay muted loop playsinline preload="auto" poster="media/hero.jpg"><source src="media/hero.mp4" type="video/mp4"></video>
+  <div class="shade"></div>
+  <div class="hin">
+    <div class="kick"><span class="dot"></span><span data-en="Every frame on this page was generated by our engine">كل لقطة في هذه الصفحة ولّدها محركنا</span></div>
+    <h1 data-en="Write it.<br><span class='grad'>We film it.</span>">اكتب الفكرة.<br><span class="grad">نصوّرها لك.</span></h1>
+    <p class="lead" data-en="Paste a script in Arabic or English. We split it into scenes, film each one in native 1080p, and cut them into one video.">الصق سكربتك بالعربي أو بالإنجليزي، نقسّمه لمشاهد، نصوّر كل مشهد بدقة <span class="ltr">1080p</span> أصلية، ونركّبها في فيديو واحد.</p>
+    <div class="hb">
+      <a class="btn pri" href="studio.html" data-en="Try 3 scenes free →">جرّب ٣ مشاهد مجانًا ←</a>
+      <a class="btn gh" href="#gallery" data-en="▶ Watch the showcase">▶ شاهد المعرض</a>
+    </div>
+    <div class="console" aria-hidden="true">
+      <div class="cbar"><i></i><i></i><i></i></div>
+      <div class="ctext" id="typed"></div>
+      <div class="cout" id="chips"></div>
+    </div>
+  </div>
+  <div class="scroll"></div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="st rv"><b class="ltr">1080p</b><span data-en="native, never upscaled">أصلية، لا تكبير</span></div>
+    <div class="st rv"><b class="ltr">16:9 · 9:16</b><span data-en="YouTube, Reels, TikTok">يوتيوب وريلز وتيك توك</span></div>
+    <div class="st rv"><b class="ltr">10s</b><span data-en="per scene">لكل مشهد</span></div>
+    <div class="st rv"><b>AR · EN</b><span data-en="write in either">اكتب بأي لغة</span></div>
+  </div>
+</div>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="rv"><span class="eyb" data-en="SCRIPT → FILM">من سكربت إلى فيلم</span>
+      <h2 data-en="Every sentence becomes <span class='grad'>a scene.</span>">كل جملة تكتبها <span class="grad">تصير مشهدًا.</span></h2>
+      <p class="sub" data-en="Tap a line to see the scene our engine made from it.">اضغط على أي سطر لترى المشهد الذي صنعه المحرك منه.</p></div>
+    <div class="demo">
+      <div class="lines rv">
+        <div class="ln on" data-v="0"><small data-en="Scene 1">مشهد ١</small><span data-en="A giant whale glides through the deep blue ocean.">حوت عملاق يسبح بهدوء في أعماق المحيط الأزرق.</span><i class="pg"></i></div>
+        <div class="ln" data-v="1"><small data-en="Scene 2">مشهد ٢</small><span data-en="Ancient bronze gears come back to life.">تروس برونزية قديمة تعود للحياة من جديد.</span><i class="pg"></i></div>
+        <div class="ln" data-v="2"><small data-en="Scene 3">مشهد ٣</small><span data-en="A satellite drifts above Earth at night.">قمر صناعي يطفو فوق الأرض في الليل.</span><i class="pg"></i></div>
+        <div class="ln" data-v="3"><small data-en="Scene 4">مشهد ٤</small><span data-en="A neural network glows inside a glass brain.">شبكة عصبية تتوهج داخل دماغ زجاجي.</span><i class="pg"></i></div>
+      </div>
+      <div class="screen rv">
+        <span class="rec"><i></i><span class="ltr">1080p · 16:9</span></span>
+        <video class="on" data-src="media/h_whale_ai_L01.mp4" poster="media/h_whale_ai_L01.jpg" muted loop playsinline></video>
+        <video data-src="media/h_antikythera_L02.mp4" poster="media/h_antikythera_L02.jpg" muted loop playsinline></video>
+        <video data-src="media/h_gps_down_L02.mp4" poster="media/h_gps_down_L02.jpg" muted loop playsinline></video>
+        <video data-src="media/h_brain_chips_L02.mp4" poster="media/h_brain_chips_L02.jpg" muted loop playsinline></video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" style="padding-top:20px">
+  <div class="wrap">
+    <div class="rv center"><span class="eyb" data-en="REAL OUTPUT">مخرجات حقيقية</span>
+      <h2 data-en="No mockups. <span class='grad'>This is what you get.</span>">لا صور توضيحية. <span class="grad">هذا ما ستحصل عليه.</span></h2>
+      <p class="sub" data-en="Straight out of the engine you'll use. No editing, no retouching.">مباشرة من المحرك الذي ستستخدمه، بلا مونتاج ولا تعديل.</p></div>
+    <div class="bento">
+      <div class="tile t1 rv"><video data-src="media/h_antikythera_L02.mp4" poster="media/h_antikythera_L02.jpg" muted loop playsinline></video><div class="cp"><span data-en="Antikythera mechanism">آلة أنتيكيثيرا</span><span class="chip ltr">1080p</span></div></div>
+      <div class="tile t2 rv"><video data-src="media/h_crowdstrike_L04.mp4" poster="media/h_crowdstrike_L04.jpg" muted loop playsinline></video><div class="cp"><span data-en="The night the network fell">ليلة سقوط الشبكة</span><span class="chip ltr">16:9</span></div></div>
+      <div class="tile rv"><video data-src="media/h_stuxnet_L01.mp4" poster="media/h_stuxnet_L01.jpg" muted loop playsinline></video><div class="cp"><span data-en="Centrifuge hall">قاعة الطرد</span></div></div>
+      <div class="tile rv"><video data-src="media/h_euv_machine_L04.mp4" poster="media/h_euv_machine_L04.jpg" muted loop playsinline></video><div class="cp"><span data-en="Chip machine">آلة الرقائق</span></div></div>
+      <div class="tile rv"><video data-src="media/h_whale_ai_L01.mp4" poster="media/h_whale_ai_L01.jpg" muted loop playsinline></video><div class="cp"><span data-en="Deep ocean">أعماق المحيط</span></div></div>
+      <div class="tile rv"><video data-src="media/h_gps_down_L02.mp4" poster="media/h_gps_down_L02.jpg" muted loop playsinline></video><div class="cp"><span data-en="Orbit">في المدار</span></div></div>
+      <div class="tile t5 rv"><video data-src="media/h_buried_inventions_L01.mp4" poster="media/h_buried_inventions_L01.jpg" muted loop playsinline></video><div class="cp"><span data-en="Lost inventions">اختراعات مدفونة</span><span class="chip ltr">16:9</span></div></div>
+    </div>
+    <p class="pnote rv" data-en="Samples are lightweight web previews — your final outputs are delivered in native 1080p">الأمثلة نسخ ويب خفيفة للمعاينة — مخرجاتك النهائية تُسلَّم بدقة 1080p أصلية</p>
+    <div class="rv" style="margin-top:56px">
+      <span class="eyb" data-en="FULL-RESOLUTION SAMPLES">أمثلة بالدقة الكاملة</span>
+      <h2 style="font-size:clamp(26px,3.6vw,40px)" data-en="The same scenes, <span class='grad'>at full native resolution.</span>">نفس المشاهد، <span class="grad">بالدقة الأصلية الكاملة.</span></h2>
+      <p class="sub" data-en="Full-resolution files exactly as delivered to subscribers, with no extra web compression.">ملفات كاملة الدقة كما تُسلَّم للمشتركين، بدون ضغط ويب إضافي.</p>
+    </div>
+    <div class="frgrid">
+      <div class="fr rv"><video controls preload="none" poster="media/fullres/sample-1.jpg" src="media/fullres/sample-1.mp4"></video><div class="frcap"><span data-en="Open ocean waves">أمواج محيط واسعة</span><span class="chip ltr">1920×1088 · 10s</span></div></div>
+      <div class="fr rv"><video controls preload="none" poster="media/fullres/sample-2.jpg" src="media/fullres/sample-2.mp4"></video><div class="frcap"><span data-en="Ancient temple">معبد قديم</span><span class="chip ltr">1920×1088 · 10s</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:30px">
+  <div class="wrap rv center"><span class="eyb" data-en="VERTICAL 9:16">عمودي <span class="ltr">9:16</span></span>
+    <h2 data-en="Made for <span class='grad'>Shorts & Reels.</span>">جاهز <span class="grad">للشورتس والريلز.</span></h2></div>
+  <div class="mq rv"><div class="track" id="track">
+    <div class="phone"><video data-src="media/v_whale_ai_V01.mp4" poster="media/v_whale_ai_V01.jpg" muted loop playsinline></video></div>
+    <div class="phone"><video data-src="media/v_iloveyou_V01.mp4" poster="media/v_iloveyou_V01.jpg" muted loop playsinline></video></div>
+    <div class="phone"><video data-src="media/v_alphafold_V02.mp4" poster="media/v_alphafold_V02.jpg" muted loop playsinline></video></div>
+    <div class="phone"><video data-src="media/v_crowdstrike_V01.mp4" poster="media/v_crowdstrike_V01.jpg" muted loop playsinline></video></div>
+    <div class="phone"><video data-src="media/v_buried_inventions_V01.mp4" poster="media/v_buried_inventions_V01.jpg" muted loop playsinline></video></div>
+    <div class="phone"><video data-src="media/v_euv_machine_V02.mp4" poster="media/v_euv_machine_V02.jpg" muted loop playsinline></video></div>
+  </div></div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="rv"><span class="eyb" data-en="HOW IT WORKS">كيف يعمل</span><h2 data-en="Three steps. <span class='grad'>Zero editing.</span>">ثلاث خطوات. <span class="grad">بدون مونتاج.</span></h2></div>
+    <div class="steps">
+      <div class="card rv"><div class="n">01</div><h3 data-en="Paste your script">الصق سكربتك</h3><p data-en="Arabic or English, formal or casual. Pick landscape or vertical, a style and a camera move.">بالعربي أو الإنجليزي، فصحى أو عامية. اختر أفقي أو عمودي، والنمط وحركة الكاميرا.</p></div>
+      <div class="card rv"><div class="n">02</div><h3 data-en="Review the scenes">راجع المشاهد</h3><p data-en="We turn each line into a precise cinematic shot. Edit or remove any before generating.">نحوّل كل سطر إلى لقطة سينمائية دقيقة. عدّل أو احذف ما تريد قبل التوليد.</p></div>
+      <div class="card rv"><div class="n">03</div><h3 data-en="Download your film">نزّل فيلمك</h3><p data-en="Every scene in native 1080p, cut together in order. We notify you when it's ready.">كل مشهد بدقة <span class="ltr">1080p</span> أصلية، مركّبة بالترتيب، ويصلك إشعار عند الجاهزية.</p></div>
+    </div>
+    <div class="why">
+      <div class="card rv"><div class="ic">🗣️</div><h3 data-en="Speaks your dialect">يفهم لهجتك</h3><p data-en="Write the way you talk. We translate it into the camera's language.">اكتب كما تتكلم، ونحن نترجمها للغة الكاميرا.</p></div>
+      <div class="card rv"><div class="ic">🎞️</div><h3 data-en="True 1080p">1080p حقيقية</h3><p data-en="Generated at full resolution, not a small clip stretched up.">تُولَّد بالدقة الكاملة، لا مقطع صغير مكبّر.</p></div>
+      <div class="card rv"><div class="ic">⚡</div><h3 data-en="Draft first">مسودة أولًا</h3><p data-en="Quick previews at half the cost. Render the final only when you love it.">معاينة سريعة بنصف التكلفة، والنهائي فقط لما يعجبك.</p></div>
+      <div class="card rv"><div class="ic">💎</div><h3 data-en="Fair pricing">سعر عادل</h3><p data-en="Our own engine keeps each scene a fraction of global tools.">محركنا الخاص يجعل المشهد بجزء من سعر الأدوات العالمية.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <div class="rv center"><span class="eyb" data-en="PRICING">الأسعار</span><h2 data-en="Start small. <span class='grad'>Scale when ready.</span>">ابدأ صغيرًا. <span class="grad">كبّر متى احتجت.</span></h2></div>
+    <div class="plans">
+      <div class="plan rv"><h3 data-en="Starter">المبتدئة</h3><div class="pr ltr">$9.99<small> /mo</small></div><ul><li data-en="20 scenes a month">٢٠ مشهدًا شهريًا</li><li data-en="Native 1080p">دقة 1080p أصلية</li><li data-en="Landscape & vertical">أفقي وعمودي</li></ul><a class="btn gh" href="studio.html" data-en="Choose">اختر</a></div>
+      <div class="plan best rv"><span class="badge" data-en="Most popular">الأكثر طلبًا</span><h3 data-en="Pro">الاحترافية</h3><div class="pr ltr">$19.99<small> /mo</small></div><ul><li data-en="60 scenes a month">٦٠ مشهدًا شهريًا</li><li data-en="Full script-to-video">من سكربت إلى فيديو كامل</li><li data-en="Priority queue">أولوية في الطابور</li><li data-en="No watermark">بدون علامة مائية</li></ul><a class="btn pri" href="studio.html" data-en="Start now">ابدأ الآن</a></div>
+      <div class="plan rv"><h3 data-en="Creator">صانع المحتوى</h3><div class="pr ltr">$39.99<small> /mo</small></div><ul><li data-en="150 scenes a month">١٥٠ مشهدًا شهريًا</li><li data-en="Top priority">أعلى أولوية</li><li data-en="Everything in Pro">كل مزايا الاحترافية</li></ul><a class="btn gh" href="studio.html" data-en="Choose">اختر</a></div>
+    </div>
+    <div class="pack rv" data-en="No subscription? A 10-scene pack for <b>$4.99</b>, one time.">ما تبي اشتراك؟ باقة <b>١٠ مشاهد</b> بـ<b class="ltr">$4.99</b> لمرة واحدة.</div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="rv center"><span class="eyb" data-en="FAQ">أسئلة شائعة</span><h2 data-en="Before you start">قبل أن تبدأ</h2></div>
+    <div class="faq rv">
+      <details><summary data-en="How long does a scene take?">كم يستغرق المشهد؟</summary><p data-en="Usually a few minutes. We notify you when it's ready, so you can close the page.">عادةً بضع دقائق، ويصلك إشعار عند الجاهزية فلا تحتاج لإبقاء الصفحة مفتوحة.</p></details>
+      <details><summary data-en="Can I use the videos commercially?">هل أقدر أستخدم الفيديوهات تجاريًا؟</summary><p data-en="Yes, videos made on paid plans are yours to publish and monetize.">نعم، فيديوهات الخطط المدفوعة لك تنشرها وتربح منها.</p></details>
+      <details><summary data-en="Can it generate real people?">هل يولّد وجوه أشخاص حقيقيين؟</summary><p data-en="No. We block impersonating real people to protect you and others.">لا. نمنع تقليد الأشخاص الحقيقيين حمايةً لك وللآخرين.</p></details>
+      <details><summary data-en="What if I don't like a scene?">ماذا لو ما عجبني المشهد؟</summary><p data-en="Use draft mode first at half the cost, then render the final only for scenes you like.">استخدم وضع المسودة أولًا بنصف التكلفة، ثم ولّد النهائي للمشاهد التي أعجبتك فقط.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="final rv">
+      <video data-src="media/h_crowdstrike_L04.mp4" poster="media/h_crowdstrike_L04.jpg" muted loop playsinline></video>
+      <h2 data-en="Your idea deserves <span class='grad'>to be seen.</span>">فكرتك تستحق <span class="grad">أن تُرى.</span></h2>
+      <p class="sub" style="margin:0 auto 30px" data-en="Three free scenes. No card needed.">ثلاثة مشاهد مجانًا، بدون بطاقة.</p>
+      <a class="btn pri" href="studio.html" data-en="Start now →">ابدأ الآن ←</a>
+    </div>
+    <footer><span>© 2026 <span data-en="Mashhad">مَشهد</span></span><span data-en="Beta · payments not active yet">نسخة تجريبية · الدفع غير مفعّل بعد</span></footer>
+  </div>
+</section>
+<div class="beta" data-en="Beta">نسخة تجريبية</div>
+
+<script>
+// i18n
+const els=[...document.querySelectorAll('[data-en]')];els.forEach(e=>e.dataset.ar=e.innerHTML);
+let lang='ar';
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';
+ els.forEach(e=>e.innerHTML=l=='ar'?e.dataset.ar:e.dataset.en);
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
+ document.title=l=='ar'?'مَشهد — اكتب الفكرة، نصوّرها لك':'Mashhad — Write it. We film it.';typeRestart()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+// lazy video
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src;if(!v.closest('.screen')||v.classList.contains('on'))v.play().catch(()=>{})}else if(v.getAttribute('src'))v.pause()}),{rootMargin:'300px'});
+document.querySelectorAll('video[data-src]').forEach(v=>io.observe(v));
+// reveal
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';ro.observe(el)});
+// marquee duplicate
+const tr=document.getElementById('track');tr.innerHTML+=tr.innerHTML;tr.querySelectorAll('video[data-src]').forEach(v=>io.observe(v));
+// spotlight
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+// demo cycle
+const lns=[...document.querySelectorAll('.ln')],vids=[...document.querySelectorAll('.screen video')];let cur=0,timer;
+function show(i){cur=i;lns.forEach((l,k)=>{l.classList.remove('on');void l.offsetWidth;l.classList.toggle('on',k==i)});
+ vids.forEach((v,k)=>{if(k==i){if(!v.getAttribute('src'))v.src=v.dataset.src;v.classList.add('on');v.currentTime=0;v.play().catch(()=>{})}else{v.classList.remove('on');v.pause()}});
+ clearTimeout(timer);timer=setTimeout(()=>show((cur+1)%lns.length),5000)}
+lns.forEach((l,i)=>l.onclick=()=>show(i));
+new IntersectionObserver(es=>{if(es[0].isIntersecting){show(cur)}else clearTimeout(timer)},{threshold:.3}).observe(document.querySelector('.demo'));
+// typing console
+const S={ar:[["في قلب الصحراء تشرق الشمس على قرية قديمة، ثم يظهر قطار مستقبلي يعبر الأفق.",["مشهد ١ · شروق","مشهد ٢ · القطار","✓ 1080p"]],["حوت عملاق يسبح في الأعماق والضوء يتسلل من السطح.",["مشهد ١ · الحوت","✓ 1080p"]]],
+ en:[["Sunrise over an old desert village, then a futuristic train crosses the horizon.",["Scene 1 · sunrise","Scene 2 · train","✓ 1080p"]],["A giant whale glides through the deep as light pours from above.",["Scene 1 · whale","✓ 1080p"]]]};
+let tk=0,tt;const ty=document.getElementById('typed'),ch=document.getElementById('chips');
+function typeRestart(){clearTimeout(tt);tk=0;run()}
+function run(){const [txt,out]=S[lang][tk%S[lang].length];ty.textContent='';ch.innerHTML='';let i=0;
+ (function step(){if(i<=txt.length){ty.textContent=txt.slice(0,i++);tt=setTimeout(step,38)}else{out.forEach((o,k)=>{const s=document.createElement('span');s.className='sc';s.textContent=o;ch.appendChild(s);setTimeout(()=>s.classList.add('on'),250+k*450)});tt=setTimeout(()=>{tk++;run()},4200)}})()}
+run();
+</script>
+</body>
+</html>

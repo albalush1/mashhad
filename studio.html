@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فيديو 1080p — من سكربت إلى فيديو</title>
+<style>
+:root{--bg:#0b0f14;--card:#141b25;--card2:#1a2331;--line:#263244;--txt:#e8eef6;--mut:#8e9bb0;--acc:#6ee7b7;--acc2:#38bdf8;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:26px;color:var(--acc)}
+.sub{color:var(--mut);font-size:14px;margin:2px 0 0}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:transparent;color:var(--mut);border:0;padding:8px 16px;cursor:pointer;font:inherit}
+.lang button.on{background:var(--acc);color:#06281c;font-weight:700}
+.banner{margin:16px 0;padding:12px;border:1px solid #a16207;background:#3a2a05;color:var(--warn);border-radius:12px;text-align:center;font-weight:700;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.card h2{margin:0 0 6px;font-size:20px}
+.mut{color:var(--mut);font-size:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.tab,.opt{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;cursor:pointer;font:inherit;text-align:center}
+.tab.on,.opt.on{border-color:var(--acc);color:var(--acc)}
+.tab small{display:block;color:var(--mut);font-size:12px}
+.new{background:var(--acc2);color:#04263a;font-size:11px;border-radius:6px;padding:1px 6px;margin-inline-start:6px;font-weight:700}
+label{display:block;font-weight:700;margin:14px 0 6px}
+textarea{width:100%;min-height:110px;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;font:inherit;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.quota{display:flex;justify-content:space-between;background:var(--card2);border-radius:12px;padding:10px 14px;font-size:14px}
+.quota b{color:var(--acc);font-size:18px}
+.btn{width:100%;margin-top:16px;background:var(--acc);color:#06281c;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:800;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.scenes{display:grid;gap:10px;margin-top:12px}
+.scene{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.scene .n{color:var(--acc2);font-weight:700;font-size:13px}
+.scene .en{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--mut);background:#0e141c;border-radius:8px;padding:8px;margin-top:6px}
+.job{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.job:last-child{border:0}
+.st{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.st.q{background:#334155;color:#cbd5e1}.st.r{background:#0c4a6e;color:#7dd3fc}.st.d{background:#064e3b;color:#6ee7b7}.st.f{background:#7f1d1d;color:#fecaca}
+.bar{height:6px;background:#0e141c;border-radius:6px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.thumb{background:linear-gradient(135deg,#1e3a5f,#0f766e);border-radius:12px;display:flex;align-items:flex-end;padding:8px;font-size:12px;color:#e2e8f0}
+.thumb.h{aspect-ratio:16/9}.thumb.v{aspect-ratio:9/16}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.plan{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.plan.best{border-color:var(--acc)}
+.plan .p{font-size:28px;font-weight:800}
+.plan .tag{color:var(--acc);font-size:12px;font-weight:700}
+.empty{color:var(--mut);text-align:center;padding:14px;font-size:14px}
+footer{color:var(--mut);text-align:center;font-size:13px;margin-top:20px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>🎬 <span data-i="title">فيديو</span> <span class="ltr">1080p</span></h1>
+    <p class="sub" data-i="sub">اكتب سكربتك بالعربي، ونحوّله لفيديو سينمائي بدقة 1080p أصلية</p>
+  </div>
+  <div class="lang"><button class="on" data-l="ar">عربي</button><button data-l="en">EN</button></div>
+</header>
+
+<div class="banner" data-i="proto">نموذج أولي — محاكاة فقط، لا توليد حقيقي ولا دفع حقيقي بعد</div>
+
+<section class="card">
+  <h2 data-i="gen">ولّد الفيديو</h2>
+  <div class="quota"><span data-i="quota">حصتك — خطة Pro</span><span><b id="left">60</b> <span data-i="left">مشهد متبقٍّ هذا الشهر</span></span></div>
+
+  <div class="tabs">
+    <button class="tab on" data-m="script"><span data-i="mScript">من سكربت إلى فيديو</span><span class="new">جديد</span><small data-i="mScriptS">يقسّم نصك لمشاهد ويركّبها</small></button>
+    <button class="tab" data-m="single"><span data-i="mSingle">مشهد واحد</span><small data-i="mSingleS">مقطع 10 ثوانٍ</small></button>
+  </div>
+
+  <label id="lblText" data-i="lblScript">السكربت (بالعربي أو العامية)</label>
+  <textarea id="text" placeholder="مثال: في قلب الصحراء تشرق الشمس على قرية قديمة. الرياح تحرّك الرمال ببطء. فجأة يظهر قطار مستقبلي يعبر الأفق."></textarea>
+
+  <label data-i="style">النمط</label>
+  <div class="row" id="styles">
+    <button class="opt on" data-v="cinematic, anamorphic lens, film grain">سينمائي</button>
+    <button class="opt" data-v="documentary, natural light, handheld realism">وثائقي</button>
+    <button class="opt" data-v="product commercial, studio lighting, clean background">إعلان منتج</button>
+    <button class="opt" data-v="dreamy, soft glow, pastel tones">حالم</button>
+  </div>
+
+  <label data-i="cam">حركة الكاميرا</label>
+  <div class="row" id="cams">
+    <button class="opt on" data-v="slow dolly-in">دخول بطيء</button>
+    <button class="opt" data-v="aerial drone shot">درون</button>
+    <button class="opt" data-v="slow orbit around the subject">دوران</button>
+    <button class="opt" data-v="static tripod shot">ثابتة</button>
+  </div>
+
+  <label data-i="dims">الأبعاد</label>
+  <div class="row" id="dims">
+    <button class="opt on" data-v="h"><span data-i="land">أفقي</span><br><span class="ltr">16:9 · 1920×1080</span></button>
+    <button class="opt" data-v="v"><span data-i="port">عمودي</span><br><span class="ltr">9:16 · 1080×1920</span></button>
+  </div>
+
+  <label data-i="quality">الجودة</label>
+  <div class="row" id="qual">
+    <button class="opt on" data-v="draft"><span data-i="draft">مسودة سريعة</span> <small class="mut">(<span data-i="draftS">نصف مشهد من الحصة</span>)</small></button>
+    <button class="opt" data-v="full"><span data-i="full">نهائي</span> <span class="ltr">1080p</span></button>
+  </div>
+
+  <button class="btn sec" id="split" data-i="split">قسّم لمشاهد وراجعها</button>
+  <div class="scenes" id="scenes"></div>
+  <button class="btn" id="go" disabled data-i="go">ولّد الفيديو</button>
+  <p class="mut" id="cost"></p>
+</section>
+
+<section class="card">
+  <h2 data-i="queue">طابور التوليد (محاكاة)</h2>
+  <p class="mut" data-i="notify">نرسل لك إشعارًا عند الجاهزية — لا داعي لإبقاء الصفحة مفتوحة.</p>
+  <div id="jobs"><div class="empty" data-i="noJobs">لا مهام بعد — ولّد أول فيديو لك.</div></div>
+</section>
+
+<section class="card">
+  <h2 data-i="gallery">معرضي</h2>
+  <div class="gal" id="gal"><div class="empty" data-i="noGal">الفيديوهات الجاهزة ستظهر هنا.</div></div>
+</section>
+
+<section class="card">
+  <h2 data-i="plans">الخطط</h2>
+  <div class="plans">
+    <div class="plan"><div data-i="p1">المبتدئة</div><div class="p ltr">$9.99</div><div class="mut"><span class="ltr">20</span> <span data-i="perMo">مشهد شهريًا</span></div></div>
+    <div class="plan best"><div class="tag" data-i="pop">الأكثر طلبًا</div><div data-i="p2">الاحترافية</div><div class="p ltr">$19.99</div><div class="mut"><span class="ltr">60</span> <span data-i="perMo">مشهد شهريًا</span></div></div>
+    <div class="plan"><div data-i="p3">صانع المحتوى</div><div class="p ltr">$39.99</div><div class="mut"><span class="ltr">150</span> <span data-i="perMo">مشهد شهريًا</span></div></div>
+    <div class="plan"><div data-i="p4">باقة رصيد</div><div class="p ltr">$4.99</div><div class="mut"><span class="ltr">10</span> <span data-i="once">مشاهد · دفعة واحدة بلا اشتراك</span></div></div>
+  </div>
+  <p class="mut" data-i="pay">بوابة الدفع تُحدَّد في المرحلة 3.</p>
+</section>
+
+<footer data-i="foot">نموذج أولي للمرحلة 1 · الأسعار بالدولار الأمريكي · لا دفع حقيقي بعد</footer>
+</div>
+
+<script>
+const T={en:{title:"Video",sub:"Write your script in Arabic, we turn it into a native 1080p cinematic video",proto:"Prototype — simulation only, no real generation or payment yet",gen:"Generate video",quota:"Your quota — Pro plan",left:"scenes left this month",mScript:"Script to video",mScriptS:"Splits your text into scenes and stitches them",mSingle:"Single scene",mSingleS:"One 10-second clip",lblScript:"Script (Arabic or dialect)",lblSingle:"Scene description",style:"Style",cam:"Camera move",dims:"Aspect",land:"Landscape",port:"Portrait",quality:"Quality",draft:"Quick draft",draftS:"half a scene of quota",full:"Final",split:"Split into scenes and review",go:"Generate video",queue:"Generation queue (simulated)",notify:"We notify you when it's ready — no need to keep this page open.",noJobs:"No jobs yet — generate your first video.",gallery:"My gallery",noGal:"Finished videos will appear here.",plans:"Plans",p1:"Starter",p2:"Pro",p3:"Creator",p4:"Credit pack",perMo:"scenes / month",once:"scenes · one-time, no subscription",pop:"Most popular",pay:"Payment provider is decided in phase 3.",foot:"Phase 1 prototype · prices in USD · no real payment yet"},ar:{}};
+document.querySelectorAll('[data-i]').forEach(e=>T.ar[e.dataset.i]=T.ar[e.dataset.i]||e.textContent);
+T.ar.lblSingle="وصف المشهد";
+let lang="ar",mode="script",scenes=[],left=60;
+const $=s=>document.querySelector(s);
+function t(k){return T[lang][k]||T.ar[k]}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";
+ document.querySelectorAll('[data-i]').forEach(e=>{if(T[l][e.dataset.i])e.textContent=T[l][e.dataset.i]});
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
+ $('#lblText').textContent=t(mode=="script"?"lblScript":"lblSingle");}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+function pick(group){document.querySelectorAll(group+' .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll(group+' .opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(scenes.length)build()})}
+['#styles','#cams','#dims','#qual'].forEach(pick);
+const val=g=>$(g+' .opt.on').dataset.v;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=b.dataset.m;$('#split').classList.toggle('hide',mode=="single");$('#lblText').textContent=t(mode=="script"?"lblScript":"lblSingle");scenes=[];$('#scenes').innerHTML="";upd()});
+function split(txt){return txt.split(/[.!؟?\n]+|،\s*ثم|\s+ثم\s+/).map(s=>s.trim()).filter(s=>s.length>3).slice(0,10)}
+function prompt(s,i){return `${val('#styles')}, ${val('#cams')}, ${val('#dims')=="h"?"16:9":"9:16"}, subject: <scene ${i+1}, auto-translated in phase 2>`}
+function build(){const box=$('#scenes');box.innerHTML="";scenes.forEach((s,i)=>{const d=document.createElement('div');d.className='scene';d.innerHTML=`<div class="n">${lang=="ar"?"مشهد":"Scene"} ${i+1} · 10s</div><div></div><div class="en"></div>`;d.children[1].textContent=s;d.children[2].textContent=prompt(s,i);box.appendChild(d)});upd()}
+$('#split').onclick=()=>{scenes=split($('#text').value);build()};
+$('#text').oninput=()=>{if(mode=="single"){scenes=$('#text').value.trim().length>3?[$('#text').value.trim()]:[]}upd()};
+function costOf(){const n=scenes.length;return val('#qual')=="draft"?n*0.5:n}
+function upd(){const c=costOf();$('#go').disabled=!scenes.length||c>left;$('#cost').textContent=scenes.length?(lang=="ar"?`سيُخصم ${c} مشهد من حصتك · ${scenes.length} مقطع × 10 ثوانٍ = ${scenes.length*10} ثانية`:`${c} scenes from your quota · ${scenes.length} × 10 s = ${scenes.length*10} s`):""}
+const ST={q:["بالانتظار","Queued"],r:["يُولَّد","Generating"],d:["جاهز","Ready"],f:["فشل","Failed"]};
+function badge(k){return `<span class="st ${k}">${ST[k][lang=="ar"?0:1]}</span>`}
+$('#go').onclick=()=>{left-=costOf();$('#left').textContent=left;const jobs=$('#jobs');if(jobs.querySelector('.empty'))jobs.innerHTML="";
+ const j=document.createElement('div');j.className='job';const name=(scenes[0]||"").slice(0,40);const dim=val('#dims');const n=scenes.length;
+ j.innerHTML=`<div style="flex:1"><div class="jn"></div><div class="bar"><i></i></div></div>${badge('q')}`;j.querySelector('.jn').textContent=`${name}… (${n})`;jobs.prepend(j);
+ let p=0;setTimeout(()=>{j.lastElementChild.outerHTML=badge('r');const iv=setInterval(()=>{p+=7;j.querySelector('.bar i').style.width=Math.min(p,100)+"%";if(p>=100){clearInterval(iv);j.lastElementChild.outerHTML=badge('d');const g=$('#gal');if(g.querySelector('.empty'))g.innerHTML="";const th=document.createElement('div');th.className='thumb '+dim;th.textContent=`▶ ${name}`;g.prepend(th)}},250)},1200);
+ scenes=[];$('#scenes').innerHTML="";$('#text').value="";upd()};
+</script>
+</body>
+</html>
