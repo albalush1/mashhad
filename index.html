@@ -3,14 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>مَشهد — اكتب الفكرة، نصوّرها لك</title>
-<meta name="description" content="اكتب سكربتك بالعربي أو الإنجليزي، ونحوّله إلى فيديو سينمائي بدقة 1080p أصلية.">
+<title>مَشهد — اكتب الفكرة. نصوّرها لك.</title>
+<meta name="description" content="اكتب سكربتك بالعربية أو الإنجليزية، ونحوّله إلى فيديو سينمائي بدقة 1080p.">
+<link rel="preload" as="image" href="media_opt/hero_mobile_portrait.jpg" media="(max-aspect-ratio: 3/4)">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="media/font_00b30da7.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="media/font_d73b83a0.woff2">
 <style>
 /* arabic */
 @font-face {
   font-family: 'Alexandria';
   font-style: normal;
-  font-weight: 500;
+  font-weight: 100 900;
   font-display: swap;
   src: url(media/font_d73b83a0.woff2) format('woff2');
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
@@ -19,7 +22,7 @@
 @font-face {
   font-family: 'Alexandria';
   font-style: normal;
-  font-weight: 500;
+  font-weight: 100 900;
   font-display: swap;
   src: url(media/font_fbf9fc84.woff2) format('woff2');
   unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
@@ -28,7 +31,7 @@
 @font-face {
   font-family: 'Alexandria';
   font-style: normal;
-  font-weight: 500;
+  font-weight: 100 900;
   font-display: swap;
   src: url(media/font_bfb4aa6e.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
@@ -37,43 +40,7 @@
 @font-face {
   font-family: 'Alexandria';
   font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(media/font_c48fa459.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* arabic */
-@font-face {
-  font-family: 'Alexandria';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url(media/font_d73b83a0.woff2) format('woff2');
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Alexandria';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url(media/font_fbf9fc84.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Alexandria';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url(media/font_bfb4aa6e.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Alexandria';
-  font-style: normal;
-  font-weight: 800;
+  font-weight: 100 900;
   font-display: swap;
   src: url(media/font_c48fa459.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -152,7 +119,8 @@
 }
 </style>
 <style>
-:root{--bg:#05060a;--ink:#f5f7fb;--mut:#98a3b8;--line:rgba(255,255,255,.08);--a:#5eead4;--b:#7dd3fc;--c:#c4b5fd;--d:#f0abfc;--fd:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--fb:"IBM Plex Sans Arabic",system-ui,sans-serif}
+:root{--bg:#05060a;--ink:#f5f7fb;--mut:#98a3b8;--line:rgba(255,255,255,.08);--a:#5eead4;--b:#7dd3fc;--c:#c4b5fd;--d:#f0abfc;--fd:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--fb:"IBM Plex Sans Arabic",system-ui,sans-serif;
+ /* spacing scale */--s-sec:clamp(80px,11vw,150px);--s-head:clamp(36px,4.5vw,60px)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -160,336 +128,539 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 a{color:inherit;text-decoration:none}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .wrap{max-width:1200px;margin:0 auto;padding:0 22px}
-h1,h2,h3,.disp{font-family:var(--fd);letter-spacing:-.01em}
-.grad{background:linear-gradient(100deg,var(--a) 0%,var(--b) 35%,var(--c) 70%,var(--d) 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite}
+.skip{position:absolute;top:14px;inset-inline-start:14px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{width:auto;height:auto;clip-path:none;z-index:200;background:#fff;color:#000;padding:10px 14px;border-radius:10px}
+
+/* type system: Arabic never tracked */
+h1,h2,h3,.disp,.eyb{font-family:var(--fd);letter-spacing:0}
+.eyb{font-family:var(--fb)}
+h1{font-weight:800}h2{font-weight:700}
+html[lang=ar] body{line-height:1.85}
+html[lang=ar] h1{line-height:1.28}
+html[lang=ar] h2{line-height:1.38}
+html[lang=ar] h3,html[lang=ar] summary{line-height:1.5}
+html[lang=ar] .eyb{font-size:14px;font-weight:600}
+html[lang=en] h1{letter-spacing:-.035em;line-height:1.04}
+html[lang=en] h2{letter-spacing:-.025em;line-height:1.1}
+html[lang=en] .eyb{letter-spacing:.16em;text-transform:uppercase;font-size:12px}
+h1,h2{text-wrap:balance}
+p,.sub,.ln span{text-wrap:pretty}
+
+/* gradient discipline: full animated spectrum only in hero + final; RTL starts at the reading side */
+.grad{background-image:linear-gradient(100deg,var(--a) 0%,var(--b) 35%,var(--c) 70%,var(--d) 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent}
+html[dir=rtl] .grad{background-image:linear-gradient(260deg,var(--a) 0%,var(--b) 35%,var(--c) 70%,var(--d) 100%)}
+.hero .grad,.final .grad{animation:sh 8s linear infinite}
+h2 .grad:not(.full){background-image:linear-gradient(100deg,var(--a),var(--b));background-size:100% auto}
+html[dir=rtl] h2 .grad:not(.full){background-image:linear-gradient(260deg,var(--a),var(--b))}
 @keyframes sh{to{background-position:200% center}}
+
 /* nav */
-nav{position:fixed;top:14px;inset-inline:14px;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(10,12,18,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:800;font-size:21px}
-.mark{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 200deg,var(--a),var(--b),var(--c),var(--d),var(--a));display:grid;place-items:center;box-shadow:0 0 24px #5eead455}
+body>nav{position:fixed;top:14px;inset-inline:14px;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px 8px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(10,12,18,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:800;font-size:21px;min-height:44px}
+.mark{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 200deg,var(--a),var(--b),var(--c),var(--d),var(--a));display:grid;place-items:center;box-shadow:0 0 24px #5eead455;flex:none}
 .mark:after{content:"";width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #05060a;margin-left:3px}
 .nl{display:flex;gap:6px;align-items:center}
-.nl a.t{padding:8px 12px;border-radius:10px;color:#cbd5e1;font-size:14px}
-.nl a.t:hover{background:#ffffff0d}
+.nl a.t{padding:8px 12px;border-radius:10px;color:#cbd5e1;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+.nl a.t:hover{background:#ffffff0d;color:#fff}
 .lang{display:flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;font-size:13px}
-.lang button{background:none;border:0;color:var(--mut);padding:8px 11px;cursor:pointer;font:inherit;min-height:40px}
+.lang button{background:none;border:0;color:var(--mut);padding:8px 10px;cursor:pointer;font:inherit;min-height:44px;min-width:44px}
 .lang button.on{background:#ffffff14;color:var(--ink);font-weight:600}
-.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:15px 26px;font-weight:600;font-size:16px;cursor:pointer;font-family:var(--fd);transition:transform .25s,box-shadow .25s}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:15px 26px;font-weight:600;font-size:16px;cursor:pointer;font-family:var(--fd);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s,background-color .25s}
 .btn.pri{color:#04121a;background:linear-gradient(100deg,var(--a),var(--b));box-shadow:0 0 0 1px #ffffff30 inset,0 14px 50px -12px #5eead4aa}
 .btn.pri:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #ffffff50 inset,0 20px 60px -10px #5eead4cc}
-.btn.sm{padding:10px 16px;font-size:14px;border-radius:11px;min-height:42px}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.sm{padding:10px 16px;font-size:14px;border-radius:11px;min-height:44px}
 .btn.gh{color:var(--ink);background:#ffffff0c;border:1px solid var(--line);backdrop-filter:blur(8px)}
+.btn.gh:hover{background:#ffffff16;border-color:#ffffff26}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:12px}
+.btn.pri:focus-visible{outline-color:#fff;box-shadow:0 0 0 5px #05060a,0 0 0 7px var(--a)}
+
 /* hero */
-.hero{position:relative;height:100svh;min-height:640px;display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero{position:relative;isolation:isolate;min-height:100svh;padding:96px 0 calc(4vh + 72px);display:grid;place-items:center;text-align:center;overflow:hidden;background:#05060a url(media/hero.jpg) center/cover no-repeat}
+@media (max-aspect-ratio:3/4){.hero{background-image:url(media_opt/hero_mobile_portrait.jpg)}}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;animation:kb 30s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.18)}}
 .hero .shade{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 70% 60% at 50% 45%,#05060a33,#05060acc 75%,#05060a),linear-gradient(0deg,var(--bg),transparent 35%)}
-.bars:before,.bars:after{content:"";position:absolute;inset-inline:0;height:6vh;background:#000;z-index:-1}
-.bars:before{top:0}.bars:after{bottom:0}
-.hin{padding:0 20px;max-width:980px}
+/* letterbox curtain: opens on load, rests at 4vh (transform only, no layout shift) */
+.bars:before,.bars:after{content:"";position:absolute;inset-inline:0;height:50vh;background:#000;z-index:1;pointer-events:none;transition:transform 1.6s cubic-bezier(.77,0,.18,1) .2s}
+.bars:before{top:0;transform-origin:top}.bars:after{bottom:0;transform-origin:bottom}
+.hero.open:before,.hero.open:after{transform:scaleY(.08)}
+.hin{position:relative;z-index:2;padding:0 20px;max-width:980px;opacity:0;transform:translateY(16px);transition:opacity .9s .5s,transform 1.1s .5s cubic-bezier(.16,1,.3,1)}
+.hero.open .hin{opacity:1;transform:none}
 .kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:#d7fdf4;border:1px solid #5eead440;background:#5eead414;border-radius:999px;padding:7px 15px 7px 12px;margin-bottom:26px;backdrop-filter:blur(8px)}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 0 0 #5eead4;animation:pl 2s infinite}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 0 0 #5eead4;animation:pl 2s infinite;flex:none}
 @keyframes pl{70%{box-shadow:0 0 0 9px #5eead400}100%{box-shadow:0 0 0 0 #5eead400}}
-h1{font-size:clamp(42px,8.2vw,104px);line-height:1.08;font-weight:800}
-.hero p.lead{font-size:clamp(16px,2vw,20px);color:#d3dbe8;max-width:640px;margin:22px auto 34px}
+h1{font-size:clamp(42px,min(8.2vw,10.5vh),104px)}
+.hero h1{filter:drop-shadow(0 6px 40px rgba(0,0,0,.45))}
+.hero p.lead{font-size:clamp(16px,2vw,20px);color:#e2e8f0;max-width:660px;margin:20px auto 30px}
 .hb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-/* typing console */
-.console{margin:44px auto 0;max-width:620px;text-align:start;border:1px solid var(--line);background:rgba(8,10,16,.6);backdrop-filter:blur(16px);border-radius:18px;padding:14px 16px;box-shadow:0 30px 80px -30px #000}
+.micro{width:100%;margin-top:14px;font-size:13px;color:#b8c2d4}
+.vtoggle{position:absolute;bottom:calc(4vh + 14px);inset-inline-start:16px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff40;background:#000a;color:#fff;cursor:pointer;display:grid;place-items:center}
+.vtoggle svg{width:16px;height:16px;fill:#fff}
+/* console: pre-filled, fixed reserved size */
+.console{margin:36px auto 0;max-width:620px;text-align:start;border:1px solid var(--line);background:rgba(8,10,16,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:18px;padding:14px 16px;box-shadow:0 30px 80px -30px #000}
 .cbar{display:flex;gap:6px;margin-bottom:10px}
 .cbar i{width:9px;height:9px;border-radius:50%;background:#ffffff22}
-.ctext{font-size:15px;min-height:26px;color:#e2e8f0}
+.ctext{font-size:15px;line-height:1.75;min-height:calc(1.75em*2);color:#e2e8f0}
 .ctext:after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--a);vertical-align:-3px;margin-inline-start:3px;animation:bl 1s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
-.cout{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;min-height:30px}
-.sc{font-size:12px;border-radius:8px;padding:4px 10px;background:#5eead41a;color:#a7f3d0;border:1px solid #5eead433;opacity:0;transform:translateY(6px);transition:.4s}
-.sc.on{opacity:1;transform:none}
-.scroll{position:absolute;bottom:8vh;inset-inline:0;margin:auto;width:24px;height:38px;border:1.5px solid #ffffff55;border-radius:14px}
+.cout{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:10px;height:58px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;align-content:center;flex:1;min-width:0}
+.thumbs{display:flex;gap:6px;flex:none}
+.sc{font-size:12px;line-height:1.6;border-radius:8px;padding:3px 9px;background:#5eead41a;color:#a7f3d0;border:1px solid #5eead433;opacity:0;transform:translateY(6px);transition:.4s;white-space:nowrap}
+.sc.on,.cthumb.on{opacity:1;transform:none}
+.cthumb{width:96px;aspect-ratio:16/9;border-radius:8px;object-fit:cover;border:1px solid #5eead433;opacity:0;transition:opacity .5s;background:#0b0e15;display:block}
+.scroll{position:absolute;bottom:calc(4vh + 20px);inset-inline:0;margin:auto;width:24px;height:38px;border:1.5px solid #ffffff55;border-radius:14px;z-index:2}
 .scroll:after{content:"";position:absolute;top:7px;left:50%;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:sd 1.8s infinite}
 @keyframes sd{to{transform:translateY(12px);opacity:0}}
+@media(max-height:920px){.scroll{display:none}}
+/* scroll-linked hero exit (progressive enhancement) */
+@supports (animation-timeline:scroll()){
+ .hx{animation:heroOut linear both;animation-timeline:scroll(root);animation-range:0 80vh}
+ .hero video{animation:heroVid linear both;animation-timeline:scroll(root);animation-range:0 100vh}
+ @keyframes heroOut{to{opacity:0;transform:translateY(-70px) scale(.96)}}
+ @keyframes heroVid{from{transform:scale(1.08)}to{transform:scale(1.22);filter:brightness(.6)}}
+}
+
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin-top:0}
-.st{padding:30px 16px;text-align:center;border-inline-start:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:linear-gradient(180deg,#ffffff04,transparent)}
+.st{padding:28px 16px;text-align:center;border-inline-start:1px solid var(--line)}
 .st:first-child{border:0}
-.st b{display:block;font-family:var(--fd);font-size:clamp(26px,3.6vw,40px);font-weight:800}
+.st b{display:block;white-space:nowrap;font-family:var(--fd);font-size:clamp(24px,3.4vw,38px);font-weight:700;line-height:1.4;background:linear-gradient(180deg,#fff,#b9c4d6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .st span{color:var(--mut);font-size:13px}
-section{padding:110px 0}
-.eyb{display:inline-block;font-size:13px;font-weight:600;color:var(--a);letter-spacing:.04em;margin-bottom:10px}
-h2{font-size:clamp(30px,5vw,58px);line-height:1.15;font-weight:800;max-width:860px}
+
+/* sections */
+section{padding:var(--s-sec) 0;position:relative;isolation:isolate;overflow-x:clip}
+section+section{padding-top:calc(var(--s-sec)*.6)}
+section:before{content:"";position:absolute;z-index:-1;width:60vw;height:60vw;max-width:900px;max-height:900px;top:-10%;inset-inline-start:-20%;background:radial-gradient(closest-side,#5eead40f,transparent);pointer-events:none}
+section:nth-of-type(even):before{inset-inline-start:auto;inset-inline-end:-20%;background:radial-gradient(closest-side,#c4b5fd0d,transparent)}
+#gallery+section{padding-top:calc(var(--s-sec)*.35)}
+.eyb{display:inline-block;font-size:13px;font-weight:600;color:var(--a);margin-bottom:10px}
+h2{font-size:clamp(30px,5vw,58px);max-width:860px}
 .sub{color:var(--mut);font-size:17px;max-width:620px;margin-top:14px}
 .center{text-align:center}.center h2,.center .sub{margin-inline:auto}
+.mid{text-align:center;margin-top:36px}
+
 /* live demo */
-.demo{display:grid;grid-template-columns:1fr 1.35fr;gap:26px;margin-top:50px;align-items:center}
+.demo{display:grid;grid-template-columns:1fr 1.35fr;gap:26px;margin-top:var(--s-head);align-items:center}
 .lines{display:flex;flex-direction:column;gap:10px}
-.ln{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;transition:.4s;background:#ffffff05;overflow:hidden}
+.ln{position:relative;display:block;width:100%;text-align:start;font:inherit;color:inherit;line-height:1.7;border:1px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;transition:.4s;background:#ffffff05;overflow:hidden}
 .ln small{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}
+.ln:hover:not(.on){background:#ffffff08;border-color:#ffffff1a}
 .ln.on{border-color:#5eead466;background:linear-gradient(100deg,#5eead414,#c4b5fd0d)}
 .ln .pg{position:absolute;bottom:0;inset-inline-start:0;height:2px;width:0;background:linear-gradient(90deg,var(--a),var(--c))}
 .ln.on .pg{animation:pg 5s linear forwards}
+.paused .ln.on .pg{animation:none}
 @keyframes pg{to{width:100%}}
-.screen{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 120px -40px #5eead455,0 0 0 8px #ffffff06}
+.screen{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#0b0e15;box-shadow:0 40px 120px -40px #5eead455,0 0 0 8px #ffffff06}
 .screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
 .screen video.on{opacity:1}
 .rec{position:absolute;top:14px;inset-inline-start:14px;font-size:12px;background:#000a;border:1px solid var(--line);border-radius:8px;padding:3px 10px;display:flex;gap:6px;align-items:center;z-index:2}
 .rec i{width:7px;height:7px;border-radius:50%;background:#f43f5e;animation:pl 2s infinite}
+
 /* bento */
-.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:14px;margin-top:50px}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:14px;margin-top:var(--s-head)}
 .tile{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0b0e15}
 .tile video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(1.05)}
 .tile:hover video{transform:scale(1.06);filter:saturate(1.25)}
-.tile .cp{position:absolute;inset:auto 0 0;padding:40px 16px 14px;background:linear-gradient(0deg,#000d,transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font-size:14px;transform:translateY(8px);opacity:.92;transition:.4s}
-.tile:hover .cp{transform:none;opacity:1}
+.tile .cp{position:absolute;inset:auto 0 0;padding:28px 14px 12px;background:linear-gradient(0deg,#000d,transparent);display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font-size:13px}
 .chip{font-size:11px;border:1px solid #ffffff30;border-radius:999px;padding:2px 9px;background:#0007;white-space:nowrap}
 .t1{grid-column:span 2;grid-row:span 2}.t2{grid-column:span 2}.t5{grid-column:span 2}
-/* marquee */
-.mq{overflow:hidden;margin-top:50px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+
+/* vertical marquee: always LTR so the track fills the view in RTL too */
+.mq{direction:ltr;overflow:hidden;margin-top:var(--s-head);padding:10px 0 16px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .track{display:flex;gap:14px;width:max-content;animation:mq 50s linear infinite}
-.mq:hover .track{animation-play-state:paused}
+.mq:hover .track,.paused .track{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(calc(-50% - 7px))}}
-.phone{width:200px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:6px solid #15181f;box-shadow:0 20px 50px -20px #000,0 0 0 1px #ffffff14;position:relative;flex:none}
-.phone video{width:100%;height:100%;object-fit:cover}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
-.card{position:relative;border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(160deg,#ffffff0b,#ffffff02);overflow:hidden}
+.phone{width:200px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:6px solid #15181f;background:#0b0e15;box-shadow:0 20px 50px -20px #000,0 0 0 1px #ffffff14;position:relative;flex:none;transform:perspective(900px) rotateY(-6deg);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.phone:hover{transform:perspective(900px) rotateY(0) translateY(-6px)}
+.phone:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,#ffffff1f,transparent 35%);pointer-events:none}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* steps + why */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:var(--s-head)}
+.card{position:relative;border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(160deg,#ffffff0b,#ffffff02);overflow:hidden;box-shadow:inset 0 1px 0 #ffffff10}
 .card:before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),#5eead418,transparent 40%);opacity:0;transition:opacity .4s;pointer-events:none}
 .card:hover:before{opacity:1}
-.n{font-family:var(--fd);font-size:56px;font-weight:800;line-height:1;background:linear-gradient(180deg,#ffffff40,#ffffff05);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
-.card h3{font-size:20px;margin-bottom:6px}
+.n{font-family:var(--fd);font-size:56px;font-weight:800;line-height:1.1;background:linear-gradient(180deg,#5eead4b3,#5eead400 85%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:12px}
+.card h3{font-size:20px;font-weight:600;margin-bottom:6px}
 .card p{color:var(--mut);font-size:15px}
-.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px}
-.ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#5eead422,#c4b5fd22);border:1px solid var(--line);font-size:20px;margin-bottom:14px}
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
+.ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#5eead41a,#c4b5fd14);border:1px solid var(--line);box-shadow:inset 0 1px 0 #ffffff1a,0 8px 24px -12px #5eead466;margin-bottom:14px}
+.ic svg{width:22px;height:22px;stroke:url(#ig);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:54px;align-items:stretch}
-.plan{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:26px;padding:30px;background:#0a0c12}
+.betanote{max-width:720px;margin:28px auto 0;text-align:center;font-size:14px;color:#fde68a;background:#1c160680;border:1px solid #facc1533;border-radius:14px;padding:12px 16px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:var(--s-head);align-items:stretch}
+.plan{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:26px;padding:30px;background:#0a0c12;box-shadow:inset 0 1px 0 #ffffff10}
 .plan.best{position:relative;border:1px solid transparent;background:linear-gradient(#0b0e15,#0b0e15) padding-box,linear-gradient(140deg,var(--a),var(--c),var(--d)) border-box;box-shadow:0 30px 90px -30px #5eead466;transform:translateY(-10px)}
-.badge{position:absolute;top:-13px;inset-inline-start:24px;font-family:var(--fd);font-size:12px;font-weight:800;color:#04121a;background:linear-gradient(100deg,var(--a),var(--b));border-radius:999px;padding:4px 13px}
-.plan h3{font-size:18px;color:#cbd5e1;font-weight:500}
-.pr{font-family:var(--fd);font-size:50px;font-weight:800;margin:10px 0 0;line-height:1.1}
+.badge{position:absolute;top:-13px;inset-inline:0;margin-inline:auto;width:max-content;font-family:var(--fd);font-size:12px;font-weight:700;line-height:1.6;color:#04121a;background:linear-gradient(100deg,var(--a),var(--b));border-radius:999px;padding:3px 13px}
+.plan h3{font-size:18px;color:#e5ebf3;font-weight:600}
+.pr{font-family:var(--fd);font-size:50px;font-weight:800;margin:10px 0 0;line-height:1.15}
 .pr small{font-size:15px;color:var(--mut);font-weight:500}
+.unit{font-size:13px;color:var(--mut);margin-top:6px}
 .plan ul{list-style:none;margin:20px 0 26px;flex:1}
-.plan li{padding:7px 0;color:#d5dce8;font-size:15px;display:flex;gap:10px;align-items:baseline}
-.plan li:before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:#5eead422 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%235eead4' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/12px no-repeat;transform:translateY(3px)}
+.plan li{position:relative;padding:7px 0;padding-inline-start:26px;color:#d5dce8;font-size:15px}
+.plan li:before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:#5eead422 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%235eead4' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/12px no-repeat;position:absolute;inset-inline-start:0;top:calc(7px + .5lh - 8px)}
 .plan .btn{justify-content:center;width:100%}
-.pack{margin:20px auto 0;max-width:620px;text-align:center;border:1px dashed #ffffff22;border-radius:16px;padding:14px;color:#cbd5e1;font-size:15px}
+.pnote{max-width:720px;margin:26px auto 0;text-align:center;color:var(--mut);font-size:14px}
+.hdnote{max-width:720px;margin:22px auto 0;text-align:center;color:var(--mut);font-size:13.5px;padding:0 20px}
+.pack{margin:16px auto 0;max-width:620px;text-align:center;border:1px dashed #ffffff22;border-radius:16px;padding:14px;color:#cbd5e1;font-size:15px}
+.pack .unit{margin-top:2px}
+
 /* faq */
-.faq{max-width:820px;margin:50px auto 0}
-details{border-bottom:1px solid var(--line);padding:20px 4px}
-summary{cursor:pointer;font-family:var(--fd);font-size:18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq{max-width:820px;margin:var(--s-head) auto 0}
+details{border-bottom:1px solid var(--line);padding:14px 4px}
+summary{cursor:pointer;font-family:var(--fd);font-size:18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding-block:6px}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--a);font-size:24px;line-height:1;transition:transform .3s}
+summary:after{content:"+";color:var(--a);font-size:24px;line-height:1;transition:transform .3s;flex:none}
 details[open] summary:after{transform:rotate(45deg)}
-details p{color:var(--mut);margin-top:10px}
+details p{color:var(--mut);margin-top:6px;padding-bottom:6px;animation:fadeIn .4s cubic-bezier(.16,1,.3,1)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}}
+
 /* final */
-.final{position:relative;border-radius:34px;overflow:hidden;padding:110px 24px;text-align:center;border:1px solid var(--line)}
+.final{position:relative;isolation:isolate;border-radius:34px;overflow:hidden;padding:clamp(80px,12vw,150px) 24px;text-align:center;border:1px solid var(--line);background:#0b0e15;box-shadow:0 0 0 1px #ffffff0f inset,0 60px 160px -60px #5eead455}
 .final video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.final:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#05060a66,#05060ae6 80%)}
+.final:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 70% at 50% 50%,#05060ad9 0%,#05060a99 55%,#05060af2 100%)}
 .final h2{margin:0 auto 14px;font-size:clamp(34px,6vw,72px)}
-footer{padding:50px 0 70px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.beta{position:fixed;bottom:14px;inset-inline-start:14px;z-index:40;font-size:12px;color:#fde68a;background:#1c1606e6;border:1px solid #facc1540;border-radius:10px;padding:6px 12px;backdrop-filter:blur(8px)}
-.rv{opacity:0;transform:translateY(30px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+html[lang=ar] .final h2{line-height:1.3}
+.final .sub{color:#d3dbe8;font-size:18px;margin:6px auto 34px}
+.final .btn{padding:18px 36px;font-size:18px;border-radius:16px}
+footer{padding:50px 0 70px;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 24px}
+.legal{display:flex;flex-wrap:wrap;gap:4px 16px}
+.legal a{min-height:32px;display:inline-flex;align-items:center}
+.legal a:hover{color:#fff}
+.beta{position:fixed;bottom:14px;inset-inline-end:14px;z-index:40;font-size:12px;color:#fde68a;background:#1c1606e6;border:1px solid #facc1540;border-radius:10px;padding:6px 12px;backdrop-filter:blur(8px)}
+.mbar{display:none}
+
+/* reveal motion */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
 .rv.in{opacity:1;transform:none}
-@media(max-width:900px){.demo{grid-template-columns:1fr}.screen{order:-1}.bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.t1{grid-column:span 2;grid-row:span 2}.t2,.t5{grid-column:span 2}.steps,.plans{grid-template-columns:1fr}.why{grid-template-columns:repeat(2,1fr)}.plan.best{transform:none}.stats{grid-template-columns:repeat(2,1fr)}.st:nth-child(3){border:0}.st:nth-child(n+3){border-top:1px solid var(--line)}.nl a.t{display:none}}
-@media(max-width:600px){section{padding:76px 0}.phone{width:150px;border-radius:20px;border-width:4px}.console{margin-top:30px}.scroll{display:none}.why{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* full-res samples + honesty note (added in deploy build) */
-.pnote{margin-top:26px;color:var(--mut);font-size:13px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;background:#ffffff06}
-.frgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:34px}
-.fr{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0b0e15}
-.fr video{width:100%;aspect-ratio:16/9;display:block;background:#000}
-.fr .frcap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;font-size:14px}
+.tile.rv{opacity:1;transform:none;clip-path:inset(12% 0 0 0 round 20px);transition:clip-path 1.1s cubic-bezier(.16,1,.3,1)}
+.tile.rv.in{clip-path:inset(0 0 0 0 round 20px)}
+
+@media(max-width:900px){
+ .demo{grid-template-columns:1fr}.screen{order:-1}
+ .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.t1{grid-column:span 2;grid-row:span 2}.t2,.t5{grid-column:span 2}
+ .steps,.plans{grid-template-columns:1fr}.plan.best{transform:none;order:-1}
+ .stats{grid-template-columns:repeat(2,1fr)}.st:nth-child(3){border:0}.st:nth-child(n+3){border-top:1px solid var(--line)}
+ .nl a.t{display:none}.nl a.t.keep{display:inline-flex;font-size:13px;padding:8px}
+ /* swipeable shorts row instead of auto marquee */
+ .mq{mask-image:none;-webkit-mask-image:none;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:10px 22px 16px;scrollbar-width:none}
+ .mq::-webkit-scrollbar{display:none}
+ .track{animation:none}
+ .phone{scroll-snap-align:center;transform:none}
+}
+@media(max-width:600px){
+ .hero{padding-top:92px}
+ .hb{flex-direction:column;align-items:stretch;max-width:320px;margin-inline:auto}
+ .hb .btn{justify-content:center}
+ .micro{margin-top:2px}
+ .kick{font-size:12px;margin-bottom:18px}
+ .console{margin-top:26px;padding:12px 14px}
+ .ctext{font-size:14px;min-height:calc(1.75em*3)}
+ .cout{height:auto;min-height:64px;align-items:flex-start}
+ .cthumb{width:60px}
+ .cout{flex-direction:column;align-items:stretch;gap:8px}
+ .chips{justify-content:flex-start}
+ .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;border-block:1px solid var(--line);padding:8px 0}
+ .st{padding:8px 0;border:0!important}.st span{display:none}.st b{font-size:17px}
+ .phone{width:150px;border-radius:20px;border-width:4px}
+ .why{gap:10px}.why .card{padding:18px}.why .card h3{font-size:16px}.why .card p{font-size:13px;line-height:1.7}
+ .card{padding:22px}.n{font-size:44px}
+ .plan{padding:24px}
+ body:before{display:none}
+ body>nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,12,18,.88);padding:6px 8px 6px 12px;inset-inline:10px;top:10px}
+ .logo{font-size:19px;gap:8px}.mark{width:26px;height:26px}
+ .nl{gap:4px}.btn.sm{padding:9px 12px}
+ .grad{animation:none!important}
+ .beta{display:none}
+ .mbar{position:fixed;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 8px 8px 14px;border:1px solid var(--line);border-radius:16px;background:#0a0c12f5;box-shadow:0 10px 40px -10px #000;font-size:13px;color:#cbd5e1;transform:translateY(160%);transition:transform .35s}
+ html[dir=rtl] .mbar{padding:8px 14px 8px 8px}
+ .mbar.show{transform:none}
+ body{padding-bottom:76px}
+}
+@media(max-width:380px){.nl a.t.keep{display:none}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .bars:before,.bars:after{transform:scaleY(.08)}.hin{opacity:1;transform:none}
+ .rv{opacity:1;transform:none}.tile.rv{clip-path:none}
+ .ctext:after{display:none}
+ .mq{mask-image:none;-webkit-mask-image:none;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 22px 16px}
+ .phone{scroll-snap-align:center}
+}
 </style>
 </head>
 <body>
-<nav>
-  <a class="logo" href="#"><span class="mark"></span><span data-en="Mashhad">مَشهد</span></a>
+<a class="skip" href="#main" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient></defs></svg>
+<nav aria-label="Main">
+  <a class="logo" href="#"><span class="mark" aria-hidden="true"></span><span data-en="Mashhad">مَشهد</span></a>
   <div class="nl">
-    <a class="t" href="#demo" data-en="How it works">كيف يعمل</a>
+    <a class="t" href="#how" data-en="How it works">كيف يعمل</a>
     <a class="t" href="#gallery" data-en="Showcase">المعرض</a>
-    <a class="t" href="#plans" data-en="Pricing">الأسعار</a>
-    <div class="lang"><button class="on" data-l="ar">عربي</button><button data-l="en">EN</button></div>
-    <a class="btn pri sm" href="studio.html" data-en="Start free">ابدأ مجانًا</a>
+    <a class="t keep" href="#plans" data-en="Pricing">الأسعار</a>
+    <div class="lang" role="group" aria-label="Language / اللغة"><button type="button" class="on" data-l="ar" lang="ar" aria-pressed="true">عربي</button><button type="button" data-l="en" lang="en" aria-pressed="false">EN</button></div>
+    <a class="btn pri sm" href="studio.html" data-en="Try free">جرّب مجانًا</a>
   </div>
 </nav>
 
 <header class="hero bars">
-  <video autoplay muted loop playsinline preload="auto" poster="media/hero.jpg"><source src="media/hero.mp4" type="video/mp4"></video>
+  <video id="heroV" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
+    <source src="media_opt/hero_mobile_portrait.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)">
+    <source src="media_opt/hero_720.mp4" type="video/mp4">
+  </video>
   <div class="shade"></div>
-  <div class="hin">
-    <div class="kick"><span class="dot"></span><span data-en="Every frame on this page was generated by our engine">كل لقطة في هذه الصفحة ولّدها محركنا</span></div>
-    <h1 data-en="Write it.<br><span class='grad'>We film it.</span>">اكتب الفكرة.<br><span class="grad">نصوّرها لك.</span></h1>
-    <p class="lead" data-en="Paste a script in Arabic or English. We split it into scenes, film each one in native 1080p, and cut them into one video.">الصق سكربتك بالعربي أو بالإنجليزي، نقسّمه لمشاهد، نصوّر كل مشهد بدقة <span class="ltr">1080p</span> أصلية، ونركّبها في فيديو واحد.</p>
+  <div class="hin"><div class="hx">
+    <div class="kick"><span class="dot"></span><span data-en="Every shot on this page was generated by our engine">كل لقطة في هذه الصفحة ولّدها محركنا</span></div>
+    <h1 data-en="Write it.<br><span class='grad full'>We film it.</span>">اكتب الفكرة.<br><span class="grad full">نصوّرها لك.</span></h1>
+    <p class="lead" data-en="Paste a script in Arabic or English. We split it into 10-second scenes, film each one in 1080p, landscape or vertical, and stitch them into one ready-to-post video.">الصق سكربتك بالعربية أو الإنجليزية، فنقسّمه إلى مشاهد مدة كل منها 10 ثوانٍ، ونصوّر كل مشهد بدقة <span class="ltr">1080p</span> أفقيًا أو عموديًا، ثم نجمعها في فيديو واحد جاهز للنشر.</p>
     <div class="hb">
-      <a class="btn pri" href="studio.html" data-en="Try 3 scenes free →">جرّب ٣ مشاهد مجانًا ←</a>
+      <a class="btn pri" href="studio.html" data-en="Try 3 scenes free →">جرّب 3 مشاهد مجانًا ←</a>
       <a class="btn gh" href="#gallery" data-en="▶ Watch the showcase">▶ شاهد المعرض</a>
+      <p class="micro" data-en="3 free scenes (30 seconds of video) · No card · Beta">3 مشاهد مجانًا (30 ثانية فيديو) · بدون بطاقة · نسخة تجريبية</p>
     </div>
     <div class="console" aria-hidden="true">
       <div class="cbar"><i></i><i></i><i></i></div>
       <div class="ctext" id="typed"></div>
-      <div class="cout" id="chips"></div>
+      <div class="cout"><div class="chips" id="chips"></div><div class="thumbs" id="thumbs"></div></div>
     </div>
-  </div>
-  <div class="scroll"></div>
+  </div></div>
+  <button type="button" class="vtoggle" id="vtoggle" aria-pressed="false" aria-label="إيقاف الفيديو"></button>
+  <div class="scroll" aria-hidden="true"></div>
 </header>
 
+<main id="main">
 <div class="wrap">
   <div class="stats">
-    <div class="st rv"><b class="ltr">1080p</b><span data-en="native, never upscaled">أصلية، لا تكبير</span></div>
+    <div class="st rv"><b class="ltr">1080p</b><span data-en="output resolution">دقة الإخراج</span></div>
     <div class="st rv"><b class="ltr">16:9 · 9:16</b><span data-en="YouTube, Reels, TikTok">يوتيوب وريلز وتيك توك</span></div>
-    <div class="st rv"><b class="ltr">10s</b><span data-en="per scene">لكل مشهد</span></div>
-    <div class="st rv"><b>AR · EN</b><span data-en="write in either">اكتب بأي لغة</span></div>
+    <div class="st rv"><b data-en="10s">10 ثوانٍ</b><span data-en="per scene">لكل مشهد</span></div>
+    <div class="st rv"><b data-en="AR · EN">عربي · English</b><span data-en="write in either">اكتب بأيٍّ منهما</span></div>
   </div>
 </div>
 
 <section id="demo">
   <div class="wrap">
-    <div class="rv"><span class="eyb" data-en="SCRIPT → FILM">من سكربت إلى فيلم</span>
-      <h2 data-en="Every sentence becomes <span class='grad'>a scene.</span>">كل جملة تكتبها <span class="grad">تصير مشهدًا.</span></h2>
-      <p class="sub" data-en="Tap a line to see the scene our engine made from it.">اضغط على أي سطر لترى المشهد الذي صنعه المحرك منه.</p></div>
+    <div class="rv"><span class="eyb" data-en="Script → film">من سكربت إلى فيلم</span>
+      <h2 data-en="Every sentence becomes <span class='grad'>a scene.</span>">كل جملة تكتبها <span class="grad">تصبح مشهدًا.</span></h2>
+      <p class="sub" data-en="Tap a line to see the scene our engine made from it.">اضغط أي سطر لترى المشهد الذي صنعه محركنا منه.</p></div>
     <div class="demo">
       <div class="lines rv">
-        <div class="ln on" data-v="0"><small data-en="Scene 1">مشهد ١</small><span data-en="A giant whale glides through the deep blue ocean.">حوت عملاق يسبح بهدوء في أعماق المحيط الأزرق.</span><i class="pg"></i></div>
-        <div class="ln" data-v="1"><small data-en="Scene 2">مشهد ٢</small><span data-en="Ancient bronze gears come back to life.">تروس برونزية قديمة تعود للحياة من جديد.</span><i class="pg"></i></div>
-        <div class="ln" data-v="2"><small data-en="Scene 3">مشهد ٣</small><span data-en="A satellite drifts above Earth at night.">قمر صناعي يطفو فوق الأرض في الليل.</span><i class="pg"></i></div>
-        <div class="ln" data-v="3"><small data-en="Scene 4">مشهد ٤</small><span data-en="A neural network glows inside a glass brain.">شبكة عصبية تتوهج داخل دماغ زجاجي.</span><i class="pg"></i></div>
+        <button type="button" class="ln on" data-v="0" aria-controls="demoScreen" aria-pressed="true"><small data-en="Scene 1">مشهد 1</small><span data-en="A giant whale shark glides through shafts of light in the deep ocean.">قرش حوت عملاق ينساب بين أشعة الضوء في أعماق المحيط.</span><i class="pg"></i></button>
+        <button type="button" class="ln" data-v="1" aria-controls="demoScreen" aria-pressed="false"><small data-en="Scene 2">مشهد 2</small><span data-en="Ancient bronze gears turn inside a weathered wooden case.">تروس برونزية قديمة تدور داخل صندوق خشبي عتيق.</span><i class="pg"></i></button>
+        <button type="button" class="ln" data-v="2" aria-controls="demoScreen" aria-pressed="false"><small data-en="Scene 3">مشهد 3</small><span data-en="A golden satellite drifts over Earth's city lights at night.">قمر صناعي ذهبي يعبر فوق أضواء المدن على الأرض ليلًا.</span><i class="pg"></i></button>
+        <button type="button" class="ln" data-v="3" aria-controls="demoScreen" aria-pressed="false"><small data-en="Scene 4">مشهد 4</small><span data-en="A blue neural network glows inside a glass head, a tiny chip at its crown.">شبكة عصبية زرقاء تتوهج داخل رأس زجاجي، وشريحة صغيرة في قمته.</span><i class="pg"></i></button>
       </div>
-      <div class="screen rv">
-        <span class="rec"><i></i><span class="ltr">1080p · 16:9</span></span>
-        <video class="on" data-src="media/h_whale_ai_L01.mp4" poster="media/h_whale_ai_L01.jpg" muted loop playsinline></video>
-        <video data-src="media/h_antikythera_L02.mp4" poster="media/h_antikythera_L02.jpg" muted loop playsinline></video>
-        <video data-src="media/h_gps_down_L02.mp4" poster="media/h_gps_down_L02.jpg" muted loop playsinline></video>
-        <video data-src="media/h_brain_chips_L02.mp4" poster="media/h_brain_chips_L02.jpg" muted loop playsinline></video>
+      <div class="screen rv" id="demoScreen" aria-live="off">
+        <span class="rec"><i></i><span data-en="Preview · 16:9">معاينة · <span class="ltr">16:9</span></span></span>
+        <video class="on" data-src="media_hd/whale.mp4" data-src-m="media_opt/h_whale_ai_L01_m.mp4" data-poster="media_hd/whale.jpg" data-poster-m="media_opt/h_whale_ai_L01_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <video data-src="media_hd/antik.mp4" data-src-m="media_opt/h_antikythera_L12_m.mp4" data-poster="media_hd/antik.jpg" data-poster-m="media_opt/h_antikythera_L12_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <video data-src="media_hd/gps.mp4" data-src-m="media_opt/h_gps_down_L32_m.mp4" data-poster="media_hd/gps.jpg" data-poster-m="media_opt/h_gps_down_L32_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        <video data-src="media_hd/brain.mp4" data-src-m="media_opt/h_brain_chips_L02c_m.mp4" data-poster="media_hd/brain.jpg" data-poster-m="media_opt/h_brain_chips_L02c_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       </div>
     </div>
+    <div class="mid rv"><a class="btn pri" href="studio.html" data-en="Try it with your script →">جرّبه بسكربتك ←</a></div>
   </div>
 </section>
 
-<section id="gallery" style="padding-top:20px">
+<section id="gallery">
   <div class="wrap">
-    <div class="rv center"><span class="eyb" data-en="REAL OUTPUT">مخرجات حقيقية</span>
-      <h2 data-en="No mockups. <span class='grad'>This is what you get.</span>">لا صور توضيحية. <span class="grad">هذا ما ستحصل عليه.</span></h2>
-      <p class="sub" data-en="Straight out of the engine you'll use. No editing, no retouching.">مباشرة من المحرك الذي ستستخدمه، بلا مونتاج ولا تعديل.</p></div>
+    <div class="rv center"><span class="eyb" data-en="Real output">مخرجات حقيقية</span>
+      <h2 data-en="No mockups. <span class='grad'>This is what you get.</span>">لا نماذج توضيحية. <span class="grad">هذا ما ستحصل عليه.</span></h2>
+      <p class="sub" data-en="Straight from our engine. Shown here compressed so the page loads fast.">مباشرة من محركنا، ومعروضة هنا بنسخ مضغوطة لتسريع الصفحة.</p></div>
     <div class="bento">
-      <div class="tile t1 rv"><video data-src="media/h_antikythera_L02.mp4" poster="media/h_antikythera_L02.jpg" muted loop playsinline></video><div class="cp"><span data-en="Antikythera mechanism">آلة أنتيكيثيرا</span><span class="chip ltr">1080p</span></div></div>
-      <div class="tile t2 rv"><video data-src="media/h_crowdstrike_L04.mp4" poster="media/h_crowdstrike_L04.jpg" muted loop playsinline></video><div class="cp"><span data-en="The night the network fell">ليلة سقوط الشبكة</span><span class="chip ltr">16:9</span></div></div>
-      <div class="tile rv"><video data-src="media/h_stuxnet_L01.mp4" poster="media/h_stuxnet_L01.jpg" muted loop playsinline></video><div class="cp"><span data-en="Centrifuge hall">قاعة الطرد</span></div></div>
-      <div class="tile rv"><video data-src="media/h_euv_machine_L04.mp4" poster="media/h_euv_machine_L04.jpg" muted loop playsinline></video><div class="cp"><span data-en="Chip machine">آلة الرقائق</span></div></div>
-      <div class="tile rv"><video data-src="media/h_whale_ai_L01.mp4" poster="media/h_whale_ai_L01.jpg" muted loop playsinline></video><div class="cp"><span data-en="Deep ocean">أعماق المحيط</span></div></div>
-      <div class="tile rv"><video data-src="media/h_gps_down_L02.mp4" poster="media/h_gps_down_L02.jpg" muted loop playsinline></video><div class="cp"><span data-en="Orbit">في المدار</span></div></div>
-      <div class="tile t5 rv"><video data-src="media/h_buried_inventions_L01.mp4" poster="media/h_buried_inventions_L01.jpg" muted loop playsinline></video><div class="cp"><span data-en="Lost inventions">اختراعات مدفونة</span><span class="chip ltr">16:9</span></div></div>
-    </div>
-    <p class="pnote rv" data-en="Samples are lightweight web previews — your final outputs are delivered in native 1080p">الأمثلة نسخ ويب خفيفة للمعاينة — مخرجاتك النهائية تُسلَّم بدقة 1080p أصلية</p>
-    <div class="rv" style="margin-top:56px">
-      <span class="eyb" data-en="FULL-RESOLUTION SAMPLES">أمثلة بالدقة الكاملة</span>
-      <h2 style="font-size:clamp(26px,3.6vw,40px)" data-en="The same scenes, <span class='grad'>at full native resolution.</span>">نفس المشاهد، <span class="grad">بالدقة الأصلية الكاملة.</span></h2>
-      <p class="sub" data-en="Full-resolution files exactly as delivered to subscribers, with no extra web compression.">ملفات كاملة الدقة كما تُسلَّم للمشتركين، بدون ضغط ويب إضافي.</p>
-    </div>
-    <div class="frgrid">
-      <div class="fr rv"><video controls preload="none" poster="media/fullres/sample-1.jpg" src="media/fullres/sample-1.mp4"></video><div class="frcap"><span data-en="Open ocean waves">أمواج محيط واسعة</span><span class="chip ltr">1920×1088 · 10s</span></div></div>
-      <div class="fr rv"><video controls preload="none" poster="media/fullres/sample-2.jpg" src="media/fullres/sample-2.mp4"></video><div class="frcap"><span data-en="Ancient temple">معبد قديم</span><span class="chip ltr">1920×1088 · 10s</span></div></div>
+      <div class="tile t1 rv"><video data-src="media_hd/stux.mp4" data-src-m="media_opt/h_stuxnet_L01_m.mp4" data-poster="media_hd/stux.jpg" data-poster-m="media_opt/h_stuxnet_L01_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div class="cp"><span data-en="Centrifuge hall">قاعة أجهزة الطرد المركزي</span><span class="chip ltr">16:9</span></div></div>
+      <div class="tile t2 rv"><video data-src="media_hd/crowd.mp4" data-src-m="media_opt/h_crowdstrike_L04_m.mp4" data-poster="media_hd/crowd.jpg" data-poster-m="media_opt/h_crowdstrike_L04_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div class="cp"><span data-en="The night the network went down">ليلة سقوط الشبكة</span><span class="chip ltr">16:9</span></div></div>
+      <div class="tile rv"><video data-src="media_hd/antik.mp4" data-src-m="media_opt/h_antikythera_L12_m.mp4" data-poster="media_hd/antik.jpg" data-poster-m="media_opt/h_antikythera_L12_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div class="cp"><span data-en="Antikythera mechanism">آلة أنتيكيثيرا</span></div></div>
+      <div class="tile rv"><video data-src="media_hd/euv.mp4" data-src-m="media_opt/h_euv_machine_L04_m.mp4" data-poster="media_hd/euv.jpg" data-poster-m="media_opt/h_euv_machine_L04_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div class="cp"><span data-en="Chipmaking machine">آلة صناعة الرقائق</span></div></div>
+      <div class="tile rv"><video data-src="media_hd/whale.mp4" data-src-m="media_opt/h_whale_ai_L01_m.mp4" data-poster="media_hd/whale.jpg" data-poster-m="media_opt/h_whale_ai_L01_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div class="cp"><span data-en="Deep ocean">أعماق المحيط</span></div></div>
+      <div class="tile rv"><video data-src="media_hd/gps.mp4" data-src-m="media_opt/h_gps_down_L32_m.mp4" data-poster="media_hd/gps.jpg" data-poster-m="media_opt/h_gps_down_L32_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div class="cp"><span data-en="In orbit">في المدار</span></div></div>
+      <div class="tile t5 rv"><video data-src="media_hd/buried.mp4" data-src-m="media_opt/h_buried_inventions_L03_m.mp4" data-poster="media_hd/buried.jpg" data-poster-m="media_opt/h_buried_inventions_L03_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><div class="cp"><span data-en="Buried inventions">اختراعات مدفونة</span><span class="chip ltr">16:9</span></div></div>
     </div>
   </div>
 </section>
 
-<section style="padding-top:30px">
-  <div class="wrap rv center"><span class="eyb" data-en="VERTICAL 9:16">عمودي <span class="ltr">9:16</span></span>
-    <h2 data-en="Made for <span class='grad'>Shorts & Reels.</span>">جاهز <span class="grad">للشورتس والريلز.</span></h2></div>
-  <div class="mq rv"><div class="track" id="track">
-    <div class="phone"><video data-src="media/v_whale_ai_V01.mp4" poster="media/v_whale_ai_V01.jpg" muted loop playsinline></video></div>
-    <div class="phone"><video data-src="media/v_iloveyou_V01.mp4" poster="media/v_iloveyou_V01.jpg" muted loop playsinline></video></div>
-    <div class="phone"><video data-src="media/v_alphafold_V02.mp4" poster="media/v_alphafold_V02.jpg" muted loop playsinline></video></div>
-    <div class="phone"><video data-src="media/v_crowdstrike_V01.mp4" poster="media/v_crowdstrike_V01.jpg" muted loop playsinline></video></div>
-    <div class="phone"><video data-src="media/v_buried_inventions_V01.mp4" poster="media/v_buried_inventions_V01.jpg" muted loop playsinline></video></div>
-    <div class="phone"><video data-src="media/v_euv_machine_V02.mp4" poster="media/v_euv_machine_V02.jpg" muted loop playsinline></video></div>
+<div class="wrap"><p class="hdnote" data-en="How samples play: a light, fast version on mobile — and the full-resolution file, exactly as the engine rendered it, on larger screens. Your final outputs are always native 1080p.">كيف تُعرض الأمثلة؟ على الجوال بنسخة خفيفة سريعة، وعلى الشاشات الأكبر بالملف الكامل الدقة كما أخرجه المحرك تمامًا. ومخرجاتك النهائية دائمًا بدقة 1080p أصلية.</p></div>
+<section id="shorts">
+  <div class="wrap rv center"><span class="eyb" data-en="Vertical 9:16">عمودي <span class="ltr">9:16</span></span>
+    <h2 data-en="Made for <span class='grad'>Shorts & Reels.</span>">صُنع <span class="grad">للشورتس والريلز.</span></h2></div>
+  <div class="mq rv" tabindex="0" role="region" aria-label="أمثلة عمودية 9:16" data-en-aria="Vertical 9:16 examples"><div class="track" id="track">
+    <div class="phone"><video data-src="media_hd/vwhale.mp4" data-src-m="media_opt/v_whale_ai_V03_m.mp4" data-poster="media_hd/vwhale.jpg" data-poster-m="media_opt/v_whale_ai_V03_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="phone"><video data-src="media_hd/viloveyou.mp4" data-src-m="media_opt/v_iloveyou_V01_m.mp4" data-poster="media_hd/viloveyou.jpg" data-poster-m="media_opt/v_iloveyou_V01_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="phone"><video data-src="media_hd/valpha.mp4" data-src-m="media_opt/v_alphafold_V02_m.mp4" data-poster="media_hd/valpha.jpg" data-poster-m="media_opt/v_alphafold_V02_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="phone"><video data-src="media_hd/vcrowd.mp4" data-src-m="media_opt/v_crowdstrike_V01_m.mp4" data-poster="media_hd/vcrowd.jpg" data-poster-m="media_opt/v_crowdstrike_V01_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="phone"><video data-src="media_hd/vburied.mp4" data-src-m="media_opt/v_buried_inventions_V01_m.mp4" data-poster="media_hd/vburied.jpg" data-poster-m="media_opt/v_buried_inventions_V01_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="phone"><video data-src="media_hd/veuv.mp4" data-src-m="media_opt/v_euv_machine_V02_m.mp4" data-poster="media_hd/veuv.jpg" data-poster-m="media_opt/v_euv_machine_V02_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
   </div></div>
+  <div class="mid rv"><a class="btn pri" href="studio.html" data-en="Make your first Short free →">ولّد أول شورت لك مجانًا ←</a></div>
 </section>
 
-<section>
+<section id="how">
   <div class="wrap">
-    <div class="rv"><span class="eyb" data-en="HOW IT WORKS">كيف يعمل</span><h2 data-en="Three steps. <span class='grad'>Zero editing.</span>">ثلاث خطوات. <span class="grad">بدون مونتاج.</span></h2></div>
+    <div class="rv"><span class="eyb" data-en="How it works">كيف يعمل</span><h2 data-en="Three steps. Zero editing.">ثلاث خطوات. صفر مونتاج.</h2></div>
     <div class="steps">
-      <div class="card rv"><div class="n">01</div><h3 data-en="Paste your script">الصق سكربتك</h3><p data-en="Arabic or English, formal or casual. Pick landscape or vertical, a style and a camera move.">بالعربي أو الإنجليزي، فصحى أو عامية. اختر أفقي أو عمودي، والنمط وحركة الكاميرا.</p></div>
-      <div class="card rv"><div class="n">02</div><h3 data-en="Review the scenes">راجع المشاهد</h3><p data-en="We turn each line into a precise cinematic shot. Edit or remove any before generating.">نحوّل كل سطر إلى لقطة سينمائية دقيقة. عدّل أو احذف ما تريد قبل التوليد.</p></div>
-      <div class="card rv"><div class="n">03</div><h3 data-en="Download your film">نزّل فيلمك</h3><p data-en="Every scene in native 1080p, cut together in order. We notify you when it's ready.">كل مشهد بدقة <span class="ltr">1080p</span> أصلية، مركّبة بالترتيب، ويصلك إشعار عند الجاهزية.</p></div>
+      <div class="card rv"><div class="n ltr">01</div><h3 data-en="Paste your script">الصق سكربتك</h3><p data-en="Arabic or English, formal or everyday. Pick landscape or vertical, a style, and a camera move.">بالعربية أو الإنجليزية، فصحى أو عامية. اختر الوضع الأفقي أو العمودي، ثم النمط وحركة الكاميرا.</p></div>
+      <div class="card rv"><div class="n ltr">02</div><h3 data-en="Review the scenes">راجع المشاهد</h3><p data-en="We turn each line into a precise cinematic shot. Edit or delete any before you generate.">نحوّل كل سطر إلى لقطة سينمائية دقيقة. عدّل أو احذف ما تريد قبل التوليد.</p></div>
+      <div class="card rv"><div class="n ltr">03</div><h3 data-en="Download your film">نزّل فيلمك</h3><p data-en="Every scene in 1080p, stitched in order. We'll notify you when it's ready.">مشاهدك كلها بدقة <span class="ltr">1080p</span>، مجمّعة بالترتيب، ويصلك إشعار حين يجهز فيلمك.</p></div>
     </div>
     <div class="why">
-      <div class="card rv"><div class="ic">🗣️</div><h3 data-en="Speaks your dialect">يفهم لهجتك</h3><p data-en="Write the way you talk. We translate it into the camera's language.">اكتب كما تتكلم، ونحن نترجمها للغة الكاميرا.</p></div>
-      <div class="card rv"><div class="ic">🎞️</div><h3 data-en="True 1080p">1080p حقيقية</h3><p data-en="Generated at full resolution, not a small clip stretched up.">تُولَّد بالدقة الكاملة، لا مقطع صغير مكبّر.</p></div>
-      <div class="card rv"><div class="ic">⚡</div><h3 data-en="Draft first">مسودة أولًا</h3><p data-en="Quick previews at half the cost. Render the final only when you love it.">معاينة سريعة بنصف التكلفة، والنهائي فقط لما يعجبك.</p></div>
-      <div class="card rv"><div class="ic">💎</div><h3 data-en="Fair pricing">سعر عادل</h3><p data-en="Our own engine keeps each scene a fraction of global tools.">محركنا الخاص يجعل المشهد بجزء من سعر الأدوات العالمية.</p></div>
+      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg></div><h3 data-en="Speaks your dialect">يفهم لهجتك</h3><p data-en="Write the way you talk. We translate it into the camera's language.">اكتب كما تتكلم، ونحن نترجم كلامك إلى لغة الكاميرا.</p></div>
+      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></svg></div><h3 data-en="Draft first">مسودة أولًا</h3><p data-en="Quick previews at half the cost. Render the final only when you love it.">معاينة سريعة بنصف التكلفة، ولا تولّد النسخة النهائية إلا حين تعجبك.</p></div>
     </div>
   </div>
 </section>
 
 <section id="plans">
   <div class="wrap">
-    <div class="rv center"><span class="eyb" data-en="PRICING">الأسعار</span><h2 data-en="Start small. <span class='grad'>Scale when ready.</span>">ابدأ صغيرًا. <span class="grad">كبّر متى احتجت.</span></h2></div>
+    <div class="rv center"><span class="eyb" data-en="Pricing">الأسعار</span><h2 data-en="Start small. Scale when you're ready.">ابدأ بالقليل. وتوسّع متى احتجت.</h2>
+      <p class="sub" data-en="We run the engine on our own servers, so each scene stays affordable.">نشغّل المحرك على خوادمنا، فيبقى سعر المشهد منخفضًا.</p></div>
+    <div class="betanote rv" data-en="Beta: payments aren't open yet and will open soon. Start now with 3 free scenes.">نسخة تجريبية: الدفع لم يُفتح بعد وسيُفتح قريبًا. ابدأ الآن بـ3 مشاهد مجانًا.</div>
     <div class="plans">
-      <div class="plan rv"><h3 data-en="Starter">المبتدئة</h3><div class="pr ltr">$9.99<small> /mo</small></div><ul><li data-en="20 scenes a month">٢٠ مشهدًا شهريًا</li><li data-en="Native 1080p">دقة 1080p أصلية</li><li data-en="Landscape & vertical">أفقي وعمودي</li></ul><a class="btn gh" href="studio.html" data-en="Choose">اختر</a></div>
-      <div class="plan best rv"><span class="badge" data-en="Most popular">الأكثر طلبًا</span><h3 data-en="Pro">الاحترافية</h3><div class="pr ltr">$19.99<small> /mo</small></div><ul><li data-en="60 scenes a month">٦٠ مشهدًا شهريًا</li><li data-en="Full script-to-video">من سكربت إلى فيديو كامل</li><li data-en="Priority queue">أولوية في الطابور</li><li data-en="No watermark">بدون علامة مائية</li></ul><a class="btn pri" href="studio.html" data-en="Start now">ابدأ الآن</a></div>
-      <div class="plan rv"><h3 data-en="Creator">صانع المحتوى</h3><div class="pr ltr">$39.99<small> /mo</small></div><ul><li data-en="150 scenes a month">١٥٠ مشهدًا شهريًا</li><li data-en="Top priority">أعلى أولوية</li><li data-en="Everything in Pro">كل مزايا الاحترافية</li></ul><a class="btn gh" href="studio.html" data-en="Choose">اختر</a></div>
+      <div class="plan rv"><h3 data-en="Starter">الأساسية</h3><div class="pr ltr">$9.99<small data-en=" /mo"> / شهريًا</small></div><p class="unit" data-en="≈ 3 min 20 s of video · $0.50/scene">≈ 3 دقائق و20 ثانية فيديو · <span class="ltr">$0.50</span> للمشهد</p><ul><li data-en="20 scenes a month">20 مشهدًا شهريًا</li><li data-en="Full script-to-video">من سكربت إلى فيديو كامل</li><li data-en="1080p output">دقة <span class="ltr">1080p</span></li><li data-en="Landscape & vertical">أفقي وعمودي</li><li data-en="No watermark">بدون علامة مائية</li></ul><a class="btn gh" href="studio.html" data-en="Start free">ابدأ مجانًا</a></div>
+      <div class="plan best rv"><span class="badge" data-en="Recommended">موصى بها</span><h3 data-en="Pro">الاحترافية</h3><div class="pr ltr">$19.99<small data-en=" /mo"> / شهريًا</small></div><p class="unit" data-en="≈ 10 min of video · $0.33/scene">≈ 10 دقائق فيديو · <span class="ltr">$0.33</span> للمشهد</p><ul><li data-en="60 scenes a month">60 مشهدًا شهريًا</li><li data-en="Full script-to-video">من سكربت إلى فيديو كامل</li><li data-en="Priority queue">أولوية في قائمة الانتظار</li><li data-en="No watermark">بدون علامة مائية</li></ul><a class="btn pri" href="studio.html" data-en="Start free">ابدأ مجانًا</a></div>
+      <div class="plan rv"><h3 data-en="Creator">صنّاع المحتوى</h3><div class="pr ltr">$39.99<small data-en=" /mo"> / شهريًا</small></div><p class="unit" data-en="≈ 25 min of video · $0.27/scene">≈ 25 دقيقة فيديو · <span class="ltr">$0.27</span> للمشهد</p><ul><li data-en="150 scenes a month">150 مشهدًا شهريًا</li><li data-en="Top priority">أعلى أولوية</li><li data-en="Everything in Pro">كل مزايا الباقة الاحترافية</li></ul><a class="btn gh" href="studio.html" data-en="Start free">ابدأ مجانًا</a></div>
     </div>
-    <div class="pack rv" data-en="No subscription? A 10-scene pack for <b>$4.99</b>, one time.">ما تبي اشتراك؟ باقة <b>١٠ مشاهد</b> بـ<b class="ltr">$4.99</b> لمرة واحدة.</div>
+    <p class="pnote rv" data-en="1 scene = one 10-second 1080p clip · A draft uses half a scene · The free trial carries a watermark; every paid plan has none · Prices in USD">المشهد الواحد = مقطع 10 ثوانٍ بدقة <span class="ltr">1080p</span> · المسودة بنصف رصيد المشهد · التجربة المجانية بعلامة مائية، وكل الباقات المدفوعة بدونها · الأسعار بالدولار الأمريكي</p>
+    <div class="pack rv"><div data-en="Prefer not to subscribe? Get a one-time 10-scene pack for <b>$4.99</b>.">لا تريد اشتراكًا؟ باقة <b>10 مشاهد</b> مقابل <b class="ltr">$4.99</b> تدفعها مرة واحدة.</div><p class="unit" data-en="≈ 1 min 40 s of video · $0.50/scene">≈ دقيقة و40 ثانية فيديو · <span class="ltr">$0.50</span> للمشهد</p></div>
   </div>
 </section>
 
-<section style="padding-top:20px">
+<section id="faq">
   <div class="wrap">
     <div class="rv center"><span class="eyb" data-en="FAQ">أسئلة شائعة</span><h2 data-en="Before you start">قبل أن تبدأ</h2></div>
     <div class="faq rv">
-      <details><summary data-en="How long does a scene take?">كم يستغرق المشهد؟</summary><p data-en="Usually a few minutes. We notify you when it's ready, so you can close the page.">عادةً بضع دقائق، ويصلك إشعار عند الجاهزية فلا تحتاج لإبقاء الصفحة مفتوحة.</p></details>
-      <details><summary data-en="Can I use the videos commercially?">هل أقدر أستخدم الفيديوهات تجاريًا؟</summary><p data-en="Yes, videos made on paid plans are yours to publish and monetize.">نعم، فيديوهات الخطط المدفوعة لك تنشرها وتربح منها.</p></details>
-      <details><summary data-en="Can it generate real people?">هل يولّد وجوه أشخاص حقيقيين؟</summary><p data-en="No. We block impersonating real people to protect you and others.">لا. نمنع تقليد الأشخاص الحقيقيين حمايةً لك وللآخرين.</p></details>
-      <details><summary data-en="What if I don't like a scene?">ماذا لو ما عجبني المشهد؟</summary><p data-en="Use draft mode first at half the cost, then render the final only for scenes you like.">استخدم وضع المسودة أولًا بنصف التكلفة، ثم ولّد النهائي للمشاهد التي أعجبتك فقط.</p></details>
+      <details><summary data-en="How long does a scene take?">كم يستغرق المشهد؟</summary><p data-en="Usually a matter of minutes, though it can take longer at busy times. We'll notify you when it's ready, so feel free to close the page.">عادةً دقائق معدودة، وقد يطول الانتظار في أوقات الضغط. سيصلك إشعار حين يجهز، فلا داعي لإبقاء الصفحة مفتوحة.</p></details>
+      <details><summary data-en="What exactly is a scene?">ما هو المشهد بالضبط؟</summary><p data-en="One 10-second clip in 1080p, landscape 16:9 or vertical 9:16. A draft preview uses half a scene.">لقطة واحدة مدتها 10 ثوانٍ بدقة <span class="ltr">1080p</span>، أفقية <span class="ltr">16:9</span> أو عمودية <span class="ltr">9:16</span>. والمسودة تستهلك نصف مشهد.</p></details>
+      <details><summary data-en="Does the free trial have a watermark?">هل للتجربة المجانية علامة مائية؟</summary><p data-en="Yes. The 3 free scenes carry a watermark and are for personal use. Every paid plan is watermark-free.">نعم، مشاهد التجربة المجانية الثلاثة عليها علامة مائية وهي للاستخدام الشخصي. أما الباقات المدفوعة فكلها بدون علامة مائية.</p></details>
+      <details><summary data-en="Can I use the videos commercially?">هل يمكنني استخدام الفيديوهات تجاريًا؟</summary><p data-en="Yes. Videos from paid plans are yours to publish and monetize on YouTube, TikTok and in ads. We claim no rights in them and assign you any we have. Two conditions: label them as AI-generated, and follow our Content Policy. Free-trial videos are for personal use and carry a watermark. Note: copyright law for AI-generated media is still evolving, so we can't guarantee exclusive protection of raw clips.">نعم. يمكنك نشر فيديوهات الباقات المدفوعة وتحقيق الربح منها على يوتيوب وتيك توك وفي الإعلانات. لا ندّعي أي حق فيها، وأي حق لدينا ننقله إليك. وذلك بشرطين: أن توضّح أنها مولّدة بالذكاء الاصطناعي، وأن تلتزم بسياسة المحتوى. أما فيديوهات التجربة المجانية فللاستخدام الشخصي وعليها علامة مائية. ملاحظة: قوانين حقوق النشر للمحتوى المولّد آليًا ما زالت تتطور، ولا نضمن حماية حصرية للمقاطع الخام.</p></details>
+      <details><summary data-en="Can it generate real people's faces?">هل يولّد وجوه أشخاص حقيقيين؟</summary><p data-en="No. We block impersonation of real people to protect you and others.">لا، نمنع انتحال شخصيات حقيقية حمايةً لك وللآخرين.</p></details>
+      <details><summary data-en="What if I don't like a scene?">ماذا لو لم يعجبني المشهد؟</summary><p data-en="Use draft mode first at half the cost, then render the final only for scenes you like.">استخدم وضع المسودة أولًا بنصف التكلفة، ثم ولّد النسخة النهائية للمشاهد التي أعجبتك فقط.</p></details>
     </div>
   </div>
 </section>
 
-<section style="padding-top:10px">
+<section id="start">
   <div class="wrap">
     <div class="final rv">
-      <video data-src="media/h_crowdstrike_L04.mp4" poster="media/h_crowdstrike_L04.jpg" muted loop playsinline></video>
-      <h2 data-en="Your idea deserves <span class='grad'>to be seen.</span>">فكرتك تستحق <span class="grad">أن تُرى.</span></h2>
-      <p class="sub" style="margin:0 auto 30px" data-en="Three free scenes. No card needed.">ثلاثة مشاهد مجانًا، بدون بطاقة.</p>
-      <a class="btn pri" href="studio.html" data-en="Start now →">ابدأ الآن ←</a>
+      <video data-src="media_hd/gps.mp4" data-src-m="media_opt/h_gps_down_L32_m.mp4" data-poster="media_hd/gps.jpg" data-poster-m="media_opt/h_gps_down_L32_m.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <h2 data-en="Your idea deserves <span class='grad full'>to be seen.</span>">فكرتك تستحق <span class="grad full">أن تُرى.</span></h2>
+      <p class="sub" data-en="3 free scenes. No card required.">3 مشاهد مجانًا، بلا بطاقة دفع.</p>
+      <a class="btn pri" href="studio.html" data-en="Try 3 scenes free →">جرّب 3 مشاهد مجانًا ←</a>
     </div>
-    <footer><span>© 2026 <span data-en="Mashhad">مَشهد</span></span><span data-en="Beta · payments not active yet">نسخة تجريبية · الدفع غير مفعّل بعد</span></footer>
   </div>
 </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>© <span class="ltr">2026</span> <span data-en="Mashhad">مَشهد</span> · <span data-en="Beta · payments not open yet">نسخة تجريبية · الدفع لم يُفتح بعد</span></span>
+    <!-- TODO: legal pages not written yet. Point these at terms.html / privacy.html / refund.html / content-policy.html once they exist. -->
+    <nav class="legal" aria-label="Legal">
+      <a href="#" data-en="Terms">الشروط</a>
+      <a href="#" data-en="Privacy">الخصوصية</a>
+      <a href="#" data-en="Refunds">الاسترداد</a>
+      <a href="#" data-en="Content policy">سياسة المحتوى</a>
+    </nav>
+  </footer>
+</div>
 <div class="beta" data-en="Beta">نسخة تجريبية</div>
+<div class="mbar" id="mbar"><span data-en="3 free scenes · no card">3 مشاهد مجانًا · بدون بطاقة</span><a class="btn pri sm" href="studio.html" data-en="Try free">جرّب مجانًا</a></div>
 
 <script>
+const MOB=matchMedia('(max-width:900px)').matches;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NC=navigator.connection;const SLOW=!!(NC&&(NC.saveData||/2g|3g/.test(NC.effectiveType||'')));
+const srcOf=v=>(MOB&&v.dataset.srcM)||v.dataset.src;
+const posterOf=v=>(MOB&&v.dataset.posterM)||v.dataset.poster;
+let paused=RM||SLOW;if(paused)document.documentElement.classList.add('paused');
+
 // i18n
 const els=[...document.querySelectorAll('[data-en]')];els.forEach(e=>e.dataset.ar=e.innerHTML);
+const arias=[...document.querySelectorAll('[data-en-aria]')];arias.forEach(e=>e.dataset.arAria=e.getAttribute('aria-label'));
 let lang='ar';
-function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';
+function setLang(l,save){lang=l;document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';
  els.forEach(e=>e.innerHTML=l=='ar'?e.dataset.ar:e.dataset.en);
- document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
- document.title=l=='ar'?'مَشهد — اكتب الفكرة، نصوّرها لك':'Mashhad — Write it. We film it.';typeRestart()}
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
-// lazy video
-const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.getAttribute('src')&&v.dataset.src)v.src=v.dataset.src;if(!v.closest('.screen')||v.classList.contains('on'))v.play().catch(()=>{})}else if(v.getAttribute('src'))v.pause()}),{rootMargin:'300px'});
-document.querySelectorAll('video[data-src]').forEach(v=>io.observe(v));
-// reveal
+ arias.forEach(e=>e.setAttribute('aria-label',l=='ar'?e.dataset.arAria:e.dataset.enAria));
+ document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l==l);b.setAttribute('aria-pressed',b.dataset.l==l)});
+ document.title=l=='ar'?'مَشهد — اكتب الفكرة. نصوّرها لك.':'Mashhad — Write it. We film it.';
+ if(save){try{localStorage.setItem('lang',l)}catch(e){}}
+ sync();typeRestart()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l,true));
+
+// video: one load observer, one play observer, decoder cap, hidden demo clips never preloaded
+const playing=new Set(),vis=new Set(),MAXP=MOB?2:3;
+const wantPlay=v=>!v.closest('.screen')||v.classList.contains('on');
+function tryPlay(v){if(paused||!wantPlay(v))return;if(!v.getAttribute('src'))v.src=srcOf(v);
+ if(!playing.has(v)&&playing.size>=MAXP){const old=[...playing][0];old.pause();playing.delete(old)}
+ playing.add(v);v.play().catch(()=>playing.delete(v))}
+function stop(v){v.pause();playing.delete(v)}
+const loadIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;
+ if(!wantPlay(v))return;                     // hidden demo clips load only when shown
+ if(!v.getAttribute('poster'))v.poster=posterOf(v);
+ if(!paused&&!v.getAttribute('src'))v.src=srcOf(v);
+ loadIO.unobserve(v)}),{rootMargin:'600px 0px'});
+const playIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+ if(e.isIntersecting&&e.intersectionRatio>=.25){vis.add(v);tryPlay(v)}else{vis.delete(v);stop(v)}}),{threshold:[0,.25]});
+const watch=v=>{loadIO.observe(v);playIO.observe(v)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){[...playing].forEach(stop);hv.pause()}else if(!paused){vis.forEach(tryPlay);if(heroVis)hv.play().catch(()=>{})}});
+
+// marquee: duplicate only on desktop with motion; phones get a swipeable row
+const tr=document.getElementById('track');
+if(!MOB&&!RM){tr.insertAdjacentHTML('beforeend',tr.innerHTML.replace(/<div class="phone">/g,'<div class="phone" aria-hidden="true">'))}
+document.querySelectorAll('video[data-src]').forEach(watch);
+
+// hero video + pause control (WCAG 2.2.2)
+const hv=document.getElementById('heroV'),vt=document.getElementById('vtoggle');let heroVis=true;
+const IP='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>',IS='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>';
+function sync(){vt.setAttribute('aria-pressed',paused);vt.innerHTML=paused?IP:IS;vt.setAttribute('aria-label',lang=='ar'?(paused?'تشغيل الفيديو':'إيقاف الفيديو'):(paused?'Play video':'Pause video'))}
+function heroPlay(){if(paused||!heroVis)return;if(hv.preload!='auto')hv.preload='auto';hv.play().catch(()=>{})}
+vt.onclick=()=>{paused=!paused;document.documentElement.classList.toggle('paused',paused);
+ if(paused){hv.pause();[...playing].forEach(stop);clearTimeout(timer)}else{heroPlay();vis.forEach(tryPlay);if(demoVis)show(cur)}sync()};
+new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;heroVis?heroPlay():hv.pause();mb.classList.toggle('show',!heroVis&&!finVis)}).observe(document.querySelector('.hero'));
+heroPlay();
+
+// sticky mobile CTA: after hero, hidden over the final CTA
+const mb=document.getElementById('mbar');let finVis=false;
+new IntersectionObserver(es=>{finVis=es[0].isIntersecting;mb.classList.toggle('show',!heroVis&&!finVis)}).observe(document.querySelector('.final'));
+
+// reveal: stagger by position among siblings
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';ro.observe(el)});
-// marquee duplicate
-const tr=document.getElementById('track');tr.innerHTML+=tr.innerHTML;tr.querySelectorAll('video[data-src]').forEach(v=>io.observe(v));
+document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));
+ el.style.transitionDelay=Math.min(sib.indexOf(el),5)*90+'ms';ro.observe(el)});
 // spotlight
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+
 // demo cycle
-const lns=[...document.querySelectorAll('.ln')],vids=[...document.querySelectorAll('.screen video')];let cur=0,timer;
-function show(i){cur=i;lns.forEach((l,k)=>{l.classList.remove('on');void l.offsetWidth;l.classList.toggle('on',k==i)});
- vids.forEach((v,k)=>{if(k==i){if(!v.getAttribute('src'))v.src=v.dataset.src;v.classList.add('on');v.currentTime=0;v.play().catch(()=>{})}else{v.classList.remove('on');v.pause()}});
- clearTimeout(timer);timer=setTimeout(()=>show((cur+1)%lns.length),5000)}
+const lns=[...document.querySelectorAll('.ln')],vids=[...document.querySelectorAll('.screen video')];let cur=0,timer,demoVis=false;
+function show(i){cur=i;lns.forEach((l,k)=>{l.classList.remove('on');void l.offsetWidth;l.classList.toggle('on',k==i);l.setAttribute('aria-pressed',k==i)});
+ vids.forEach((v,k)=>{if(k==i){if(!v.getAttribute('poster'))v.poster=posterOf(v);v.classList.add('on');if(!paused){if(!v.getAttribute('src'))v.src=srcOf(v);try{v.currentTime=0}catch(e){}if(demoVis)tryPlay(v)}}else{v.classList.remove('on');stop(v)}});
+ clearTimeout(timer);if(!paused&&demoVis)timer=setTimeout(()=>show((cur+1)%lns.length),5000)}
 lns.forEach((l,i)=>l.onclick=()=>show(i));
-new IntersectionObserver(es=>{if(es[0].isIntersecting){show(cur)}else clearTimeout(timer)},{threshold:.3}).observe(document.querySelector('.demo'));
-// typing console
-const S={ar:[["في قلب الصحراء تشرق الشمس على قرية قديمة، ثم يظهر قطار مستقبلي يعبر الأفق.",["مشهد ١ · شروق","مشهد ٢ · القطار","✓ 1080p"]],["حوت عملاق يسبح في الأعماق والضوء يتسلل من السطح.",["مشهد ١ · الحوت","✓ 1080p"]]],
- en:[["Sunrise over an old desert village, then a futuristic train crosses the horizon.",["Scene 1 · sunrise","Scene 2 · train","✓ 1080p"]],["A giant whale glides through the deep as light pours from above.",["Scene 1 · whale","✓ 1080p"]]]};
-let tk=0,tt;const ty=document.getElementById('typed'),ch=document.getElementById('chips');
-function typeRestart(){clearTimeout(tt);tk=0;run()}
-function run(){const [txt,out]=S[lang][tk%S[lang].length];ty.textContent='';ch.innerHTML='';let i=0;
- (function step(){if(i<=txt.length){ty.textContent=txt.slice(0,i++);tt=setTimeout(step,38)}else{out.forEach((o,k)=>{const s=document.createElement('span');s.className='sc';s.textContent=o;ch.appendChild(s);setTimeout(()=>s.classList.add('on'),250+k*450)});tt=setTimeout(()=>{tk++;run()},4200)}})()}
-run();
+new IntersectionObserver(es=>{demoVis=es[0].isIntersecting;if(demoVis)show(cur);else clearTimeout(timer)},{threshold:.3}).observe(document.querySelector('.demo'));
+
+// typing console: starts pre-filled with a result, then loops
+const S={ar:[["قرش حوت عملاق ينساب بين أشعة الضوء، ثم قمر صناعي ذهبي يعبر فوق أضواء المدن ليلًا.",["مشهد 1 · قرش الحوت","مشهد 2 · القمر الصناعي","✓ 1080p"],["media_opt/h_whale_ai_L01_m.jpg","media_opt/h_gps_down_L32_m.jpg"]],
+  ["تروس برونزية قديمة تدور داخل صندوق خشبي عتيق.",["مشهد 1 · التروس","✓ 1080p"],["media_opt/h_antikythera_L12_m.jpg"]]],
+ en:[["A giant whale shark glides through shafts of light, then a golden satellite drifts over city lights at night.",["Scene 1 · Whale shark","Scene 2 · Satellite","✓ 1080p"],["media_opt/h_whale_ai_L01_m.jpg","media_opt/h_gps_down_L32_m.jpg"]],
+  ["Ancient bronze gears turn inside a weathered wooden case.",["Scene 1 · Gears","✓ 1080p"],["media_opt/h_antikythera_L12_m.jpg"]]]};
+let tk=0,tt=[];const ty=document.getElementById('typed'),ch=document.getElementById('chips'),th=document.getElementById('thumbs');
+const later=(f,ms)=>tt.push(setTimeout(f,ms));
+function out(o,im,instant){ch.innerHTML='';th.innerHTML='';
+ o.forEach((t,k)=>{const s=document.createElement('span');s.className='sc'+(instant?' on':'');s.textContent=t;ch.appendChild(s);if(!instant)later(()=>s.classList.add('on'),250+k*450)});
+ im.forEach((u,k)=>{const m=document.createElement('img');m.className='cthumb'+(instant?' on':'');m.src=u;m.alt='';m.width=96;m.height=54;m.decoding='async';th.appendChild(m);if(!instant)later(()=>m.classList.add('on'),250+(o.length+k)*450)})}
+function typeRestart(){tt.forEach(clearTimeout);tt=[];tk=0;const [txt,o,im]=S[lang][0];ty.textContent=txt;out(o,im,true);
+ if(!RM)later(()=>{tk=1;run()},5000)}
+function run(){const [txt,o,im]=S[lang][tk%S[lang].length];ty.textContent='';ch.innerHTML='';th.innerHTML='';let i=0;
+ (function step(){if(i<=txt.length){ty.textContent=txt.slice(0,i++);later(step,38)}else{out(o,im,false);later(()=>{tk++;run()},4600)}})()}
+
+// language: saved choice or ?lang=en, Arabic by default
+let start='ar';try{start=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'ar'}catch(e){}
+setLang(start=='en'?'en':'ar');
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.hero').classList.add('open')));
 </script>
 </body>
 </html>
