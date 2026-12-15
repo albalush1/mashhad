@@ -117,6 +117,7 @@
   src: url(media/font_5344fa57.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+.hdnote{max-width:720px;margin:22px auto 0;text-align:center;color:var(--mut);font-size:13.5px;padding:0 20px}
 </style>
 <style>
 :root{--bg:#05060a;--ink:#f5f7fb;--mut:#98a3b8;--line:rgba(255,255,255,.08);--a:#5eead4;--b:#7dd3fc;--c:#c4b5fd;--d:#f0abfc;--fd:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;--fb:"IBM Plex Sans Arabic",system-ui,sans-serif;
@@ -306,7 +307,6 @@ h2{font-size:clamp(30px,5vw,58px);max-width:860px}
 .plan li:before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:#5eead422 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' stroke='%235eead4' stroke-width='2' fill='none'/%3E%3C/svg%3E") center/12px no-repeat;position:absolute;inset-inline-start:0;top:calc(7px + .5lh - 8px)}
 .plan .btn{justify-content:center;width:100%}
 .pnote{max-width:720px;margin:26px auto 0;text-align:center;color:var(--mut);font-size:14px}
-.hdnote{max-width:720px;margin:22px auto 0;text-align:center;color:var(--mut);font-size:13.5px;padding:0 20px}
 .pack{margin:16px auto 0;max-width:620px;text-align:center;border:1px dashed #ffffff22;border-radius:16px;padding:14px;color:#cbd5e1;font-size:15px}
 .pack .unit{margin-top:2px}
 
@@ -411,7 +411,7 @@ footer{padding:50px 0 70px;color:var(--mut);font-size:13px;display:flex;justify-
 <header class="hero bars">
   <video id="heroV" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">
     <source src="media_opt/hero_mobile_portrait.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)">
-    <source src="media_opt/hero_720.mp4" type="video/mp4">
+    <source src="media_hd/whale.mp4" type="video/mp4">
   </video>
   <div class="shade"></div>
   <div class="hin"><div class="hx">
@@ -592,7 +592,7 @@ function setLang(l,save){lang=l;document.documentElement.lang=l;document.documen
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l,true));
 
 // video: one load observer, one play observer, decoder cap, hidden demo clips never preloaded
-const playing=new Set(),vis=new Set(),MAXP=MOB?2:3;
+const playing=new Set(),vis=new Set(),MAXP=MOB?6:16;
 const wantPlay=v=>!v.closest('.screen')||v.classList.contains('on');
 function tryPlay(v){if(paused||!wantPlay(v))return;if(!v.getAttribute('src'))v.src=srcOf(v);
  if(!playing.has(v)&&playing.size>=MAXP){const old=[...playing][0];old.pause();playing.delete(old)}
